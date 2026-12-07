@@ -1,0 +1,18 @@
+const assert = require('node:assert/strict');
+const sync = require('../static/fixture.js');
+const select = value => ({value, selectedOptions:[{dataset:{logo:value+'.svg'}}]});
+const picks = [{select:select('A'),img:{}},{select:select('B'),img:{}}];
+const els = {'#forecast':{dataset:{a:'A',b:'B'}}, 'form button':{}, '#fixture-notice':{}};
+const doc = { querySelector:k=>els[k], querySelectorAll:()=>picks.map(p=>({querySelector:k=>p[k]})) };
+sync(doc);
+assert.equal(els['#forecast'].hidden,false);
+picks[1].select = select('C'); sync(doc);
+assert.equal(picks[1].img.src,'C.svg');
+assert.equal(picks[0].img.alt,'A logo');
+assert.equal(els['#forecast'].hidden,true);
+assert.match(els['#fixture-notice'].textContent,/Teams changed/);
+picks[1].select = select('A'); sync(doc);
+assert.equal(els['form button'].disabled,true);
+picks[1].select = select('B'); sync(doc);
+assert.equal(els['form button'].disabled,false);
+assert.equal(els['#forecast'].hidden,false);

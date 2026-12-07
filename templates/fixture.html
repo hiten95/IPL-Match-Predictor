@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPL fixture predictor</title>
+<style>
+body{max-width:42rem;margin:8vh auto;padding:1.2rem;font:1.05rem/1.6 system-ui;color:#172f30;background:#f4f8f5}
+main{padding:2rem;background:white;border-top:5px solid #167058;border-radius:.6rem}label,select{display:block}
+select,button{padding:.65rem;margin:.25rem 0 1rem;font:inherit;max-width:100%}button{background:#12513f;color:white;border:0;border-radius:.3rem}small{color:#435750}
+.team-picker{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.team-picker img{width:72px;height:72px;object-fit:contain;background:#172942;padding:.4rem;border-radius:12px}
+.team-picker select{width:100%;margin-bottom:0}.team-picker label{min-width:0}
+.histories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.histories ul{list-style:none;padding:0}.histories li{padding:.45rem 0;border-bottom:1px solid #ddd}
+</style><main><small>IPL MATCH LAB</small><h1>Predict a fixture</h1>
+<p>Compare two teams over two stretches of recent form. Results are current through {{ model.cutoff }}.</p>
+{% set logos = {'Chennai Super Kings':'1622','Delhi Capitals':'1396','Gujarat Titans':'2879','Kolkata Knight Riders':'1873','Lucknow Super Giants':'2880','Mumbai Indians':'1854','Punjab Kings':'2040','Rajasthan Royals':'1558','Royal Challengers Bengaluru':'2138','Sunrisers Hyderabad':'1153'} %}
+<form method="post">{% for key,label,current in [('a','First team',a),('b','Second team',b)] %}
+{% set chosen = current if current in logos else teams[0] %}
+<div class="team-picker"><img alt="{{ chosen }} logo" src="{{ url_for('static',filename='logos/' ~ logos[chosen] ~ '.svg') }}">
+<label>{{ label }}<select name="{{ key }}">{% for t in teams %}<option data-logo="{{ url_for('static',filename='logos/' ~ logos[t] ~ '.svg') }}" {% if t == chosen %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label></div>{% endfor %}
+<button>Estimate win chances</button></form>
+<p id="fixture-notice" role="status" aria-live="polite"></p>
+<script defer src="{{ url_for('static',filename='fixture.js') }}"></script>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if p is not none %}<section id="forecast" data-a="{{ a }}" data-b="{{ b }}"><h2>Estimated win chances</h2>
+{% set q = model.strength_prediction(a,b) %}
+<h3>Last 20 matches · experimental</h3>
+<p>{{ a }} <strong>{{ '%.1f%%'|format(100*q) }}</strong><br>{{ b }} <strong>{{ '%.1f%%'|format(100*(1-q)) }}</strong></p>
+<small>This estimate compares win–loss records, with each record pulled toward even odds. It does not account for opponent strength or lineup changes. 2026 Brier score {{ '%.5f'|format(model.strength_scores.test) }}.</small>
+<h3>Last five matches · fitted model</h3>
+<p>{{ a }} <strong>{{ '%.1f%%'|format(100*p) }}</strong><br>{{ b }} <strong>{{ '%.1f%%'|format(100*(1-p)) }}</strong></p>
+<h2>Last five results</h2><small>Completed matches in this dataset, newest first.</small>
+<div class="histories">{% for team in (a,b) %}<section><h3>{{ team }}</h3><ul>
+{% for date,opponent,result in model.recent[team] %}<li><strong>{{ result }}</strong> vs {{ opponent }}<br><small>{{ date }}</small></li>{% endfor %}
+</ul></section>{% endfor %}</div></section>{% endif %}
+<small>2026 test Brier score {{ '%.5f'|format(model.brier) }} · 50/50 benchmark 0.25000 · Lower is better.</small></main></html>

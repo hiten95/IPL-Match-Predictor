@@ -1,0 +1,13 @@
+{
+  "folders": [{"name": "IPL Match Predictor", "path": "."}],
+  "extensions": {"recommendations": ["ms-python.python"]},
+  "settings": {
+    "python.testing.unittestEnabled": true,
+    "python.testing.unittestArgs": ["discover", "-s", "tests"],
+    "search.exclude": {"data/raw": true}
+  },
+  "launch": {"version": "0.2.0", "configurations": [
+    {"name": "Build IPL dataset", "type": "debugpy", "request": "launch",
+     "program": "${workspaceFolder}/build_dataset.py", "cwd": "${workspaceFolder}"}
+  ]}
+}

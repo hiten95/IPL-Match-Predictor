@@ -1,14 +1,41 @@
+from functools import lru_cache
+import json
 from flask import Flask, render_template, request
+from src.ipl_predictor import season
+from src.ipl_predictor.dataset import ROOT
 from src.ipl_predictor.predict import load
+from src.ipl_predictor.experiment import compare, snapshot
+from src.ipl_predictor.toss import load as load_toss
 
 
 def create_app():
     app = Flask(__name__)
-    model = load()
-    teams = sorted(model.form)
+    teams = sorted(season.TEAMS_2027)
+    toss_model, toss_report = load_toss()
+    training = json.loads(season.read(ROOT / "recency_results.json"))
+
+    @lru_cache(maxsize=2)
+    def current(updates):
+        return load(updates)
+
+    def live():
+        state = season.published()
+        model = current(tuple(map(tuple,state["updates"])))
+        return model, state["snapshot"] or snapshot(model.cutoff), state
+
+    @app.get("/season/2027")
+    def dashboard():
+        _,_,state = live()
+        return render_template("season.html",state=state,training=training)
+
+    @app.get("/api/season/2027")
+    def season_data():
+        _,_,state = live()
+        return {**{k:v for k,v in state.items() if k!="snapshot"},"training":training}
 
     @app.post("/predict")
     def predict():
+        model,experiment,state = live()
         payload = request.get_json(silent=True)
         if not isinstance(payload, dict) or not all(isinstance(payload.get(k), str)
                                                     for k in ("team_a", "team_b")):
@@ -16,30 +43,49 @@ def create_app():
         a, b = payload["team_a"], payload["team_b"]
         try:
             p = model.predict(a, b)
+            extra = compare(experiment, a, b, payload.get("home", "neutral"))
+            post = toss_model.forecast(a, b, model.form, payload.get("toss", "unknown"))
         except ValueError as exc:
             return {"error": str(exc), "available_teams": teams}, 400
         q = model.strength_prediction(a,b)
-        return {"probabilities": {a: p, b: 1-p}, "last_20_estimate": {a:q,b:1-q}, "data_through": model.cutoff}
+        return {"probabilities": {a: p, b: 1-p}, "last_20_estimate": {a:q,b:1-q},
+                "five_match_rule": model.rule.forecast(a, b),
+                "experiment": extra, "post_toss": post, "data_through": model.cutoff,
+                "pending_scorecards":state["pending_cards"]}
 
     @app.get("/metrics")
     def metrics():
+        model,experiment,state = live()
         return {"model": "last-five form", "test_season": 2026,
+                "training":training["serving"],"prospective_2027":state["summary"],
+                "experimental_model": experiment["test"] if experiment else None,
+                "post_toss": toss_report,
+                "five_match_rule": model.rule_scores,
                 "matches": model.test_count, "brier_score": model.brier,
                 "last_20_brier": model.strength_scores,
                 "even_chance_brier_score": 0.25, "lower_is_better": True}
 
     @app.route("/", methods=["GET", "POST"])
     def index():
+        model,experiment,state = live()
         a = request.form.get("a", teams[0])
         b = request.form.get("b", teams[1])
-        p = error = None
+        home = request.form.get("home", "neutral")
+        toss = request.form.get("toss", "unknown")
+        p = error = extra = post = None
         if request.method == "POST":
             try:
                 p = model.predict(a, b)
+                extra = compare(experiment, a, b, home)
+                post = toss_model.forecast(a, b, model.form, toss)
             except ValueError as exc:
+                p = None
                 error = str(exc)
         return render_template("fixture.html", **dict(teams=teams, a=a, b=b, model=model,
-                                                     p=p, error=error)), 400 if error else 200
+                                                     p=p, error=error, extra=extra, home=home,
+                                                     rule=model.rule.forecast(a,b) if p is not None else None,
+                                                     toss=toss, post=post, report=toss_report,
+                                                     state=state,experiment=experiment)), 400 if error else 200
 
     return app
 

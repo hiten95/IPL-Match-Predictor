@@ -27,15 +27,17 @@ def probability(weight, difference):
     return 1 / (1 + exp(-weight * difference))
 
 
-def fit(samples):
+def fit(samples, weights=None):
+    samples = list(samples)
+    weights = [1.] * len(samples) if weights is None else weights
     # One-coefficient logistic regression, zero intercept for team symmetry.
     weight = 0.0
     for _ in range(30):
         grad, curvature = weight, 1.0  # L2 penalty
-        for x, y in samples:
+        for (x, y), w in zip(samples, weights, strict=True):
             p = probability(weight, x)
-            grad += x * (p - y)
-            curvature += x*x*p*(1-p)
+            grad += w * x * (p - y)
+            curvature += w * x*x*p*(1-p)
         step = grad / curvature
         weight -= step
         if abs(step) < 1e-9:

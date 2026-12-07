@@ -1,0 +1,124 @@
+{
+  "training_matches": 1050,
+  "through": "2026-05-31",
+  "comparison": {
+    "equal": {
+      "Form": {
+        "accuracy": 0.5138632162661737,
+        "brier": 0.2504169708271638,
+        "log_loss": 0.6939879449520349,
+        "ties": 136,
+        "matches": 541
+      },
+      "Toss": {
+        "accuracy": 0.532347504621072,
+        "brier": 0.24951241903243904,
+        "log_loss": 0.692186190625629,
+        "ties": 0,
+        "matches": 541
+      },
+      "Logistic": {
+        "accuracy": 0.5314232902033271,
+        "brier": 0.25057552090287416,
+        "log_loss": 0.6943276250111281,
+        "ties": 1,
+        "matches": 541
+      },
+      "Forest": {
+        "accuracy": 0.5369685767097967,
+        "brier": 0.2526264150558482,
+        "log_loss": 0.6985839267562872,
+        "ties": 1,
+        "matches": 541
+      },
+      "XGBoost": {
+        "accuracy": 0.5277264325323475,
+        "brier": 0.250407165734355,
+        "log_loss": 0.6940554573971371,
+        "ties": 1,
+        "matches": 541
+      },
+      "All features": {
+        "accuracy": 0.522181146025878,
+        "brier": 0.25269934146327677,
+        "log_loss": 0.6987311734417688,
+        "ties": 1,
+        "matches": 541
+      }
+    },
+    "recent": {
+      "Form": {
+        "accuracy": 0.5138632162661737,
+        "brier": 0.25055504477284507,
+        "log_loss": 0.6942705383363397,
+        "ties": 136,
+        "matches": 541
+      },
+      "Toss": {
+        "accuracy": 0.5249537892791127,
+        "brier": 0.2503776722656915,
+        "log_loss": 0.6939313480897426,
+        "ties": 0,
+        "matches": 541
+      },
+      "Logistic": {
+        "accuracy": 0.4907578558225508,
+        "brier": 0.25097200033796396,
+        "log_loss": 0.6951224425497704,
+        "ties": 1,
+        "matches": 541
+      },
+      "Forest": {
+        "accuracy": 0.5147874306839186,
+        "brier": 0.25286671168425384,
+        "log_loss": 0.6990668707233462,
+        "ties": 1,
+        "matches": 541
+      },
+      "XGBoost": {
+        "accuracy": 0.5295748613678374,
+        "brier": 0.2503351919512572,
+        "log_loss": 0.6938710375525196,
+        "ties": 1,
+        "matches": 541
+      },
+      "All features": {
+        "accuracy": 0.4833641404805915,
+        "brier": 0.2541012866071084,
+        "log_loss": 0.7016062696509469,
+        "ties": 1,
+        "matches": 541
+      }
+    }
+  },
+  "serving": {
+    "weighting": "equal",
+    "form": 0.18202392696744726,
+    "toss": {
+      "bat": -0.21749675663748466,
+      "field": 0.14429954140427392
+    },
+    "models": {
+      "Logistic": [
+        "Logistic",
+        1,
+        "team"
+      ],
+      "Forest": [
+        "Forest",
+        1,
+        "team"
+      ],
+      "XGBoost": [
+        "XGBoost",
+        1,
+        "team"
+      ],
+      "All features": [
+        "Forest",
+        1,
+        "all"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1519 @@
+{
+  "selected": [
+    "Forest",
+    1,
+    "team"
+  ],
+  "validation": {
+    "Even": {
+      "accuracy": 0.5,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599452,
+      "ties": 468,
+      "matches": 468
+    },
+    "Form": {
+      "accuracy": 0.5128205128205128,
+      "brier": 0.25046328319912603,
+      "log_loss": 0.6940810855264917,
+      "ties": 116,
+      "matches": 468
+    },
+    "Forest": {
+      "accuracy": 0.5459401709401709,
+      "brier": 0.2520670208380547,
+      "log_loss": 0.6974515955969632,
+      "ties": 1,
+      "matches": 468
+    },
+    "XGBoost": {
+      "accuracy": 0.5373931623931624,
+      "brier": 0.250239150997684,
+      "log_loss": 0.6937250399835584,
+      "ties": 1,
+      "matches": 468
+    },
+    "Logistic": {
+      "accuracy": 0.530982905982906,
+      "brier": 0.25016435494013417,
+      "log_loss": 0.6934957050180925,
+      "ties": 1,
+      "matches": 468
+    }
+  },
+  "test": {
+    "Even": {
+      "accuracy": 0.5,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453,
+      "ties": 73,
+      "matches": 73
+    },
+    "Form": {
+      "accuracy": 0.5205479452054794,
+      "brier": 0.2500219270059523,
+      "log_loss": 0.6931919557961052,
+      "ties": 20,
+      "matches": 73
+    },
+    "Forest": {
+      "config": [
+        "Forest",
+        1,
+        "team"
+      ],
+      "accuracy": 0.4794520547945205,
+      "brier": 0.256212668397319,
+      "log_loss": 0.7058432552845554,
+      "ties": 0,
+      "matches": 73,
+      "accuracy_gap_vs_form_95": [
+        -0.1643835616438356,
+        0.0821917808219178
+      ]
+    },
+    "XGBoost": {
+      "config": [
+        "XGBoost",
+        1,
+        "team"
+      ],
+      "accuracy": 0.4657534246575342,
+      "brier": 0.2514843013064372,
+      "log_loss": 0.6961737498567931,
+      "ties": 0,
+      "matches": 73,
+      "accuracy_gap_vs_form_95": [
+        -0.18493150684931506,
+        0.07534246575342465
+      ]
+    },
+    "Logistic": {
+      "config": [
+        "Logistic",
+        1,
+        "team"
+      ],
+      "accuracy": 0.5342465753424658,
+      "brier": 0.2532114889927688,
+      "log_loss": 0.6996610298979861,
+      "ties": 0,
+      "matches": 73,
+      "accuracy_gap_vs_form_95": [
+        -0.1232876712328767,
+        0.1506849315068493
+      ]
+    }
+  },
+  "seasons": {
+    "Even": {
+      "2019": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599454,
+        "ties": 59,
+        "matches": 59
+      },
+      "2020": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599454,
+        "ties": 60,
+        "matches": 60
+      },
+      "2021": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599454,
+        "ties": 60,
+        "matches": 60
+      },
+      "2022": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599454,
+        "ties": 74,
+        "matches": 74
+      },
+      "2023": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599453,
+        "ties": 73,
+        "matches": 73
+      },
+      "2024": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599455,
+        "ties": 71,
+        "matches": 71
+      },
+      "2025": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "log_loss": 0.6931471805599455,
+        "ties": 71,
+        "matches": 71
+      }
+    },
+    "Form": {
+      "2019": {
+        "accuracy": 0.5508474576271186,
+        "brier": 0.24808144586460068,
+        "log_loss": 0.689301953756984,
+        "ties": 13,
+        "matches": 59
+      },
+      "2020": {
+        "accuracy": 0.5,
+        "brier": 0.2529550442755668,
+        "log_loss": 0.699108325605252,
+        "ties": 10,
+        "matches": 60
+      },
+      "2021": {
+        "accuracy": 0.4666666666666667,
+        "brier": 0.25134471404040765,
+        "log_loss": 0.6958423232863779,
+        "ties": 16,
+        "matches": 60
+      },
+      "2022": {
+        "accuracy": 0.4797297297297297,
+        "brier": 0.25153116862211333,
+        "log_loss": 0.6962145734574393,
+        "ties": 19,
+        "matches": 74
+      },
+      "2023": {
+        "accuracy": 0.4246575342465753,
+        "brier": 0.2511778310004849,
+        "log_loss": 0.6955028924428445,
+        "ties": 26,
+        "matches": 73
+      },
+      "2024": {
+        "accuracy": 0.5492957746478874,
+        "brier": 0.249929465339735,
+        "log_loss": 0.693007620052877,
+        "ties": 18,
+        "matches": 71
+      },
+      "2025": {
+        "accuracy": 0.6197183098591549,
+        "brier": 0.24827810636659284,
+        "log_loss": 0.6897037072296607,
+        "ties": 14,
+        "matches": 71
+      }
+    },
+    "Forest": {
+      "2019": {
+        "accuracy": 0.5254237288135594,
+        "brier": 0.25362529460915034,
+        "log_loss": 0.7004277766893764,
+        "ties": 0,
+        "matches": 59
+      },
+      "2020": {
+        "accuracy": 0.5833333333333334,
+        "brier": 0.2550965929480618,
+        "log_loss": 0.7038562775135145,
+        "ties": 0,
+        "matches": 60
+      },
+      "2021": {
+        "accuracy": 0.6,
+        "brier": 0.24605229594041575,
+        "log_loss": 0.685216996494848,
+        "ties": 0,
+        "matches": 60
+      },
+      "2022": {
+        "accuracy": 0.46621621621621623,
+        "brier": 0.25924544052866244,
+        "log_loss": 0.7120951617480908,
+        "ties": 1,
+        "matches": 74
+      },
+      "2023": {
+        "accuracy": 0.5342465753424658,
+        "brier": 0.25359657952225334,
+        "log_loss": 0.700444084300993,
+        "ties": 0,
+        "matches": 73
+      },
+      "2024": {
+        "accuracy": 0.4647887323943662,
+        "brier": 0.26013700379840826,
+        "log_loss": 0.7136116488286314,
+        "ties": 0,
+        "matches": 71
+      },
+      "2025": {
+        "accuracy": 0.6619718309859155,
+        "brier": 0.23617042060603627,
+        "log_loss": 0.6654059758315473,
+        "ties": 0,
+        "matches": 71
+      }
+    },
+    "XGBoost": {
+      "2019": {
+        "accuracy": 0.5423728813559322,
+        "brier": 0.248856492143908,
+        "log_loss": 0.6910157350364008,
+        "ties": 0,
+        "matches": 59
+      },
+      "2020": {
+        "accuracy": 0.5,
+        "brier": 0.2553153562790946,
+        "log_loss": 0.7038537833482631,
+        "ties": 0,
+        "matches": 60
+      },
+      "2021": {
+        "accuracy": 0.55,
+        "brier": 0.24763050554456223,
+        "log_loss": 0.6885447861987636,
+        "ties": 0,
+        "matches": 60
+      },
+      "2022": {
+        "accuracy": 0.49324324324324326,
+        "brier": 0.2557003278762662,
+        "log_loss": 0.7048649932211402,
+        "ties": 1,
+        "matches": 74
+      },
+      "2023": {
+        "accuracy": 0.5616438356164384,
+        "brier": 0.24983171429749754,
+        "log_loss": 0.6928198499529756,
+        "ties": 0,
+        "matches": 73
+      },
+      "2024": {
+        "accuracy": 0.4225352112676056,
+        "brier": 0.259926623736727,
+        "log_loss": 0.7131843316723955,
+        "ties": 0,
+        "matches": 71
+      },
+      "2025": {
+        "accuracy": 0.6901408450704225,
+        "brier": 0.23434236942447248,
+        "log_loss": 0.6616553532206252,
+        "ties": 0,
+        "matches": 71
+      }
+    },
+    "Logistic": {
+      "2019": {
+        "accuracy": 0.5084745762711864,
+        "brier": 0.2509252499459514,
+        "log_loss": 0.6949977551866466,
+        "ties": 0,
+        "matches": 59
+      },
+      "2020": {
+        "accuracy": 0.55,
+        "brier": 0.25248017425334895,
+        "log_loss": 0.6981904584798545,
+        "ties": 0,
+        "matches": 60
+      },
+      "2021": {
+        "accuracy": 0.5333333333333333,
+        "brier": 0.25018194464849547,
+        "log_loss": 0.693512672426374,
+        "ties": 0,
+        "matches": 60
+      },
+      "2022": {
+        "accuracy": 0.5067567567567568,
+        "brier": 0.2533626182305926,
+        "log_loss": 0.6999376986305752,
+        "ties": 1,
+        "matches": 74
+      },
+      "2023": {
+        "accuracy": 0.547945205479452,
+        "brier": 0.24793990673726043,
+        "log_loss": 0.6890159066132651,
+        "ties": 0,
+        "matches": 73
+      },
+      "2024": {
+        "accuracy": 0.4647887323943662,
+        "brier": 0.252298048228561,
+        "log_loss": 0.6977480566356044,
+        "ties": 0,
+        "matches": 71
+      },
+      "2025": {
+        "accuracy": 0.6056338028169014,
+        "brier": 0.2443801812105535,
+        "log_loss": 0.6819052343031353,
+        "ties": 0,
+        "matches": 71
+      }
+    }
+  },
+  "grid": [
+    {
+      "config": [
+        "Forest",
+        1,
+        "team"
+      ],
+      "accuracy": 0.5459401709401709,
+      "brier": 0.2520670208380547,
+      "log_loss": 0.6974515955969632,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "team"
+      ],
+      "accuracy": 0.5373931623931624,
+      "brier": 0.250239150997684,
+      "log_loss": 0.6937250399835584,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "team"
+      ],
+      "accuracy": 0.530982905982906,
+      "brier": 0.25016435494013417,
+      "log_loss": 0.6934957050180925,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "team"
+      ],
+      "accuracy": 0.5267094017094017,
+      "brier": 0.24965385331989376,
+      "log_loss": 0.6924549092124251,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "strength"
+      ],
+      "accuracy": 0.5245726495726496,
+      "brier": 0.25078881867010977,
+      "log_loss": 0.6947438109719534,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "strength"
+      ],
+      "accuracy": 0.5245726495726496,
+      "brier": 0.25177444344512145,
+      "log_loss": 0.6967241810413107,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "without_players"
+      ],
+      "accuracy": 0.5245726495726496,
+      "brier": 0.25346858019240376,
+      "log_loss": 0.7003162340133572,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "without_h2h"
+      ],
+      "accuracy": 0.5245726495726496,
+      "brier": 0.25602496154695276,
+      "log_loss": 0.7055723294178287,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "last10"
+      ],
+      "accuracy": 0.5235042735042735,
+      "brier": 0.24869143202368682,
+      "log_loss": 0.6905208392592388,
+      "ties": 70,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "h2h"
+      ],
+      "accuracy": 0.5224358974358975,
+      "brier": 0.25079978123417757,
+      "log_loss": 0.6947671641305543,
+      "ties": 105,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "without_players"
+      ],
+      "accuracy": 0.5224358974358975,
+      "brier": 0.2526047818107071,
+      "log_loss": 0.6986174614434421,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "all"
+      ],
+      "accuracy": 0.5224358974358975,
+      "brier": 0.25326728110604596,
+      "log_loss": 0.6998944539208608,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "context"
+      ],
+      "accuracy": 0.5213675213675214,
+      "brier": 0.25438272114170934,
+      "log_loss": 0.7020658554792742,
+      "ties": 2,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "without_home"
+      ],
+      "accuracy": 0.5181623931623932,
+      "brier": 0.25177261596884093,
+      "log_loss": 0.696721567735108,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "without_form"
+      ],
+      "accuracy": 0.5181623931623932,
+      "brier": 0.254787288632908,
+      "log_loss": 0.7030112951247515,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "last10"
+      ],
+      "accuracy": 0.5170940170940171,
+      "brier": 0.25007011547720925,
+      "log_loss": 0.6932875101546118,
+      "ties": 70,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "last10"
+      ],
+      "accuracy": 0.5170940170940171,
+      "brier": 0.2504962796952322,
+      "log_loss": 0.6941471482257185,
+      "ties": 70,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "context"
+      ],
+      "accuracy": 0.5170940170940171,
+      "brier": 0.2535290721274201,
+      "log_loss": 0.7004858243555072,
+      "ties": 2,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "last10"
+      ],
+      "accuracy": 0.5160256410256411,
+      "brier": 0.2497897293298474,
+      "log_loss": 0.6927261013039486,
+      "ties": 91,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "h2h"
+      ],
+      "accuracy": 0.5160256410256411,
+      "brier": 0.25019489054952565,
+      "log_loss": 0.6935381157279383,
+      "ties": 57,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "without_home"
+      ],
+      "accuracy": 0.5160256410256411,
+      "brier": 0.2515045805499754,
+      "log_loss": 0.696185446595838,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "without_players"
+      ],
+      "accuracy": 0.5160256410256411,
+      "brier": 0.2555279657461364,
+      "log_loss": 0.7045520117361613,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "team"
+      ],
+      "accuracy": 0.5138888888888888,
+      "brier": 0.2502586057460103,
+      "log_loss": 0.6936752175551261,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "last10"
+      ],
+      "accuracy": 0.5128205128205128,
+      "brier": 0.24829300010022137,
+      "log_loss": 0.6897163466134367,
+      "ties": 70,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "last10"
+      ],
+      "accuracy": 0.5128205128205128,
+      "brier": 0.24842043839482375,
+      "log_loss": 0.689974112271371,
+      "ties": 70,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "context"
+      ],
+      "accuracy": 0.5117521367521367,
+      "brier": 0.251376119386227,
+      "log_loss": 0.6959198814604389,
+      "ties": 5,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "without_elo"
+      ],
+      "accuracy": 0.5117521367521367,
+      "brier": 0.2524911580342147,
+      "log_loss": 0.6982309947243481,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "without_team"
+      ],
+      "accuracy": 0.5117521367521367,
+      "brier": 0.2547622446167124,
+      "log_loss": 0.7029660740404947,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "form"
+      ],
+      "accuracy": 0.5106837606837606,
+      "brier": 0.24995483422919307,
+      "log_loss": 0.6930598499037068,
+      "ties": 26,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "form"
+      ],
+      "accuracy": 0.5106837606837606,
+      "brier": 0.25009471007719764,
+      "log_loss": 0.6933390155620294,
+      "ties": 82,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "without_h2h"
+      ],
+      "accuracy": 0.5096153846153846,
+      "brier": 0.2532151512039374,
+      "log_loss": 0.6998173525826378,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "form"
+      ],
+      "accuracy": 0.5085470085470085,
+      "brier": 0.2501230017923036,
+      "log_loss": 0.6933935474937074,
+      "ties": 26,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "form"
+      ],
+      "accuracy": 0.5085470085470085,
+      "brier": 0.2508638309729351,
+      "log_loss": 0.6948865643990003,
+      "ties": 26,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "context"
+      ],
+      "accuracy": 0.5085470085470085,
+      "brier": 0.2515024339508501,
+      "log_loss": 0.6961745509672685,
+      "ties": 74,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "without_home"
+      ],
+      "accuracy": 0.5074786324786325,
+      "brier": 0.2530467995213468,
+      "log_loss": 0.6994183250629892,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "without_form"
+      ],
+      "accuracy": 0.5074786324786325,
+      "brier": 0.25313137461388857,
+      "log_loss": 0.6997338908410692,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "without_form"
+      ],
+      "accuracy": 0.5074786324786325,
+      "brier": 0.25426126660001863,
+      "log_loss": 0.7019400793090175,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "form"
+      ],
+      "accuracy": 0.5064102564102564,
+      "brier": 0.24987204947034855,
+      "log_loss": 0.6928837138094203,
+      "ties": 26,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "strength"
+      ],
+      "accuracy": 0.5053418803418803,
+      "brier": 0.2559410910679241,
+      "log_loss": 0.7052266170218099,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "h2h"
+      ],
+      "accuracy": 0.5042735042735043,
+      "brier": 0.25253060977146435,
+      "log_loss": 0.6983254768091866,
+      "ties": 54,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "strength"
+      ],
+      "accuracy": 0.5032051282051282,
+      "brier": 0.2513789676941536,
+      "log_loss": 0.6959409822579532,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "all"
+      ],
+      "accuracy": 0.5032051282051282,
+      "brier": 0.2524447987464428,
+      "log_loss": 0.6982862143683006,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "without_elo"
+      ],
+      "accuracy": 0.5032051282051282,
+      "brier": 0.25454063550883105,
+      "log_loss": 0.7024206962745881,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "without_team"
+      ],
+      "accuracy": 0.5032051282051282,
+      "brier": 0.25486065921510986,
+      "log_loss": 0.7032418041088565,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "without_home"
+      ],
+      "accuracy": 0.5032051282051282,
+      "brier": 0.2552976219378542,
+      "log_loss": 0.7039491493229848,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "context"
+      ],
+      "accuracy": 0.5021367521367521,
+      "brier": 0.25060698876692217,
+      "log_loss": 0.6943630767308985,
+      "ties": 2,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "context"
+      ],
+      "accuracy": 0.5021367521367521,
+      "brier": 0.25233338682451567,
+      "log_loss": 0.6979073482835271,
+      "ties": 18,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "home"
+      ],
+      "accuracy": 0.5010683760683761,
+      "brier": 0.25045890079511535,
+      "log_loss": 0.694066335646761,
+      "ties": 219,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "home"
+      ],
+      "accuracy": 0.5010683760683761,
+      "brier": 0.2521530416388645,
+      "log_loss": 0.6974925729683207,
+      "ties": 219,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "home"
+      ],
+      "accuracy": 0.5010683760683761,
+      "brier": 0.2527266155256793,
+      "log_loss": 0.6986639931646067,
+      "ties": 219,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "home"
+      ],
+      "accuracy": 0.5010683760683761,
+      "brier": 0.2532418600173529,
+      "log_loss": 0.6997207823307019,
+      "ties": 219,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "home"
+      ],
+      "accuracy": 0.5010683760683761,
+      "brier": 0.253412346253339,
+      "log_loss": 0.7000722211543756,
+      "ties": 219,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "home"
+      ],
+      "accuracy": 0.5010683760683761,
+      "brier": 0.253412346253339,
+      "log_loss": 0.7000722211543756,
+      "ties": 219,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "players"
+      ],
+      "accuracy": 0.5010683760683761,
+      "brier": 0.2541331818503279,
+      "log_loss": 0.7014788570847972,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "all"
+      ],
+      "accuracy": 0.5010683760683761,
+      "brier": 0.2557931765088395,
+      "log_loss": 0.7050779752189291,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "form"
+      ],
+      "accuracy": 0.5,
+      "brier": 0.24981569504795134,
+      "log_loss": 0.6927742263638484,
+      "ties": 26,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "strength"
+      ],
+      "accuracy": 0.49893162393162394,
+      "brier": 0.2500174650410253,
+      "log_loss": 0.6931833447123628,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "without_home"
+      ],
+      "accuracy": 0.49893162393162394,
+      "brier": 0.2500937358522091,
+      "log_loss": 0.6933363028722795,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "players"
+      ],
+      "accuracy": 0.49893162393162394,
+      "brier": 0.25014559286449595,
+      "log_loss": 0.6934384610607952,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "elo"
+      ],
+      "accuracy": 0.49893162393162394,
+      "brier": 0.25305747562784286,
+      "log_loss": 0.6993025123023563,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "without_elo"
+      ],
+      "accuracy": 0.49893162393162394,
+      "brier": 0.25335989091588507,
+      "log_loss": 0.7000276577234784,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "strength"
+      ],
+      "accuracy": 0.49893162393162394,
+      "brier": 0.25363152653583737,
+      "log_loss": 0.7005679758571061,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "h2h"
+      ],
+      "accuracy": 0.49786324786324787,
+      "brier": 0.25021910943773773,
+      "log_loss": 0.6935855867278772,
+      "ties": 168,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "without_elo"
+      ],
+      "accuracy": 0.4967948717948718,
+      "brier": 0.25041588782493174,
+      "log_loss": 0.6939808521617691,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "without_elo"
+      ],
+      "accuracy": 0.4967948717948718,
+      "brier": 0.25052044670962764,
+      "log_loss": 0.6941951429463143,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "players"
+      ],
+      "accuracy": 0.4967948717948718,
+      "brier": 0.25087961229130074,
+      "log_loss": 0.6949141256495905,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "without_home"
+      ],
+      "accuracy": 0.4967948717948718,
+      "brier": 0.25257034451715077,
+      "log_loss": 0.6983258101664616,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "elo"
+      ],
+      "accuracy": 0.4967948717948718,
+      "brier": 0.2545609806295298,
+      "log_loss": 0.702378787539221,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "without_team"
+      ],
+      "accuracy": 0.4967948717948718,
+      "brier": 0.2557691888210694,
+      "log_loss": 0.7049687735478627,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "team"
+      ],
+      "accuracy": 0.4946581196581197,
+      "brier": 0.25092151936279755,
+      "log_loss": 0.6949909378824022,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "without_h2h"
+      ],
+      "accuracy": 0.4946581196581197,
+      "brier": 0.2529258254252656,
+      "log_loss": 0.6992614515200816,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "without_team"
+      ],
+      "accuracy": 0.49252136752136755,
+      "brier": 0.25090585278403327,
+      "log_loss": 0.6949626730756755,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "without_form"
+      ],
+      "accuracy": 0.49252136752136755,
+      "brier": 0.2512651736724434,
+      "log_loss": 0.6957094866985396,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "without_team"
+      ],
+      "accuracy": 0.49252136752136755,
+      "brier": 0.2525634086660483,
+      "log_loss": 0.6983022052927567,
+      "ties": 5,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "without_form"
+      ],
+      "accuracy": 0.49038461538461536,
+      "brier": 0.25046177882564397,
+      "log_loss": 0.6940736611704185,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "all"
+      ],
+      "accuracy": 0.49038461538461536,
+      "brier": 0.2505767418129225,
+      "log_loss": 0.694304299892026,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "without_h2h"
+      ],
+      "accuracy": 0.49038461538461536,
+      "brier": 0.25061154548898806,
+      "log_loss": 0.6943738608519643,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "h2h"
+      ],
+      "accuracy": 0.4893162393162393,
+      "brier": 0.2500262356558111,
+      "log_loss": 0.6931996526273875,
+      "ties": 54,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "h2h"
+      ],
+      "accuracy": 0.4893162393162393,
+      "brier": 0.25009938856493485,
+      "log_loss": 0.6933459940231886,
+      "ties": 54,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "elo"
+      ],
+      "accuracy": 0.48824786324786323,
+      "brier": 0.2502519148980195,
+      "log_loss": 0.6936514035737726,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "without_h2h"
+      ],
+      "accuracy": 0.48824786324786323,
+      "brier": 0.25124251568417943,
+      "log_loss": 0.6956578851677672,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        1,
+        "elo"
+      ],
+      "accuracy": 0.48824786324786323,
+      "brier": 0.2517321413050928,
+      "log_loss": 0.6966528996452291,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "elo"
+      ],
+      "accuracy": 0.48824786324786323,
+      "brier": 0.2524194821949863,
+      "log_loss": 0.6980133284267552,
+      "ties": 99,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Logistic",
+        0,
+        "without_players"
+      ],
+      "accuracy": 0.4861111111111111,
+      "brier": 0.2504510237855253,
+      "log_loss": 0.694052286012934,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "without_team"
+      ],
+      "accuracy": 0.483974358974359,
+      "brier": 0.2514061159889876,
+      "log_loss": 0.6959794176863763,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "players"
+      ],
+      "accuracy": 0.483974358974359,
+      "brier": 0.2515005193588347,
+      "log_loss": 0.6961581070365618,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        1,
+        "players"
+      ],
+      "accuracy": 0.483974358974359,
+      "brier": 0.25398512287931135,
+      "log_loss": 0.7011534873735356,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "players"
+      ],
+      "accuracy": 0.48183760683760685,
+      "brier": 0.25109167745742467,
+      "log_loss": 0.6953382046283447,
+      "ties": 27,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        1,
+        "elo"
+      ],
+      "accuracy": 0.48183760683760685,
+      "brier": 0.25783265771729297,
+      "log_loss": 0.7092608615927071,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "without_players"
+      ],
+      "accuracy": 0.4797008547008547,
+      "brier": 0.2511688765539427,
+      "log_loss": 0.695501856463057,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "Forest",
+        0,
+        "all"
+      ],
+      "accuracy": 0.4775641025641026,
+      "brier": 0.2509395394539675,
+      "log_loss": 0.695046500091085,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "without_elo"
+      ],
+      "accuracy": 0.4754273504273504,
+      "brier": 0.25188977093652654,
+      "log_loss": 0.696946741137216,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "without_players"
+      ],
+      "accuracy": 0.4732905982905983,
+      "brier": 0.25252999739984666,
+      "log_loss": 0.6982292901292753,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "all"
+      ],
+      "accuracy": 0.469017094017094,
+      "brier": 0.25261558886619234,
+      "log_loss": 0.698402822070152,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "without_form"
+      ],
+      "accuracy": 0.469017094017094,
+      "brier": 0.25261558886619234,
+      "log_loss": 0.698402822070152,
+      "ties": 1,
+      "matches": 468
+    },
+    {
+      "config": [
+        "XGBoost",
+        0,
+        "without_h2h"
+      ],
+      "accuracy": 0.469017094017094,
+      "brier": 0.25261558886619234,
+      "log_loss": 0.698402822070152,
+      "ties": 1,
+      "matches": 468
+    }
+  ]
+}

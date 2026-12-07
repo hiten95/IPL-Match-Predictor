@@ -1,8 +1,85 @@
 # IPL Match Predictor
 
+## 2027 season tracker
+
+Open `/season/2027` for squads, confirmed XIs, timestamped predictions and prospective results. See [season operations](season2027/OPERATIONS.md) for inputs, deadlines and backups. The public JSON view is `/api/season/2027`.
+
+The six fitted forecasts now use all 1,050 decided matches in the current-franchise dataset from 2008 through 2026. Team histories update separately during 2027. Reproduce the weighting comparison with `python -m src.ipl_predictor.recency`, then run `python -m src.ipl_predictor.sync2027` to publish the current roster and fixture state. Both commands need requirements-ml.txt and the original data.
+
+[Recency results](recency_results.json) compare equal weights against relative age weights of 1.0, 0.9, 0.7, 0.4 and 0.2 for the preceding 1, 2–3, 4–6, 7–11 and 12+ seasons, normalized to mean one. Equal weights won five of six Brier comparisons across 541 matches. The configurations were selected using historical results, so this is exploratory. The 2027 ledger provides a separate forward evaluation.
+
+## Five-match rule with Elo
+
+The first estimate on the page starts at 50% per team. Compare each team's wins in its five most recent decided matches, then compare wins in the five most recent meetings between those teams. Each comparison transfers five percentage points to its leader. Ties transfer nothing. If fewer than five results exist, the rule uses the available results and shows the counts. A meeting can count in both comparisons.
+
+The higher Elo rating transfers another ten percentage points, regardless of the rating gap. Equal ratings transfer nothing. Elo starts at 1500, uses K = 20, updates after each match day and carries across seasons. When all three comparisons favor one team, the estimate reaches 70% versus 30%.
+
+These weights are assumptions. In `POST /predict`, read `five_match_rule.probabilities` for this estimate and `form`, `head_to_head` and `elo` inside that object for the breakdown. The original fitted forecast and toss model remain separate.
+
+On 73 historical matches in 2026, the combined rule picked 35 winners, missed 28 and gave 10 even splits. Counting even splits as half correct, accuracy stayed at 54.79% after adding Elo. The Brier score worsened from 0.24836 to 0.25589. Lower is better. The replay uses only earlier match days. See `GET /metrics` for each season.
+
+## Optional post-toss forecast
+
+Choose the toss winner and decision to compare the five-match forecast before and after the toss. Leave the selector on “Before the toss” when the result is unknown. The other models remain pre-toss.
+
+| Period | Matches | Before accuracy | After accuracy | Before Brier | After Brier |
+|---|---:|---:|---:|---:|---:|
+| 2019–2025 | 468 | 51.28% | 51.92% | 0.25046 | 0.25061 |
+| 2026 | 73 | 52.05% | 61.64% | 0.25002 | 0.24173 |
+
+The post-toss model picked 45 winners in 2026. Its earlier probability scores were slightly worse overall. The 2026 season has already been examined in this project, so the gain needs confirmation on future fixtures. A tied forecast receives half credit.
+
+Each decision has a separate fitted adjustment to the toss winner's log odds. This measures an association and cannot establish that choosing to bat or field causes a win. For 2019–2025, both forecasts fit on earlier seasons. The historical 2026 comparison freezes coefficients through 2024. The current app refits through 2026. Form updates only after each match day.
+
+Run `python -m src.ipl_predictor.toss` for season scores. The optional `toss` field on `POST /predict` accepts `unknown`, `a_bat`, `a_field`, `b_bat` or `b_field`. The letter identifies the toss winner. Read the new forecast from `post_toss.probabilities`. With no toss result, `post_toss` is null. The original `probabilities` field stays unchanged.
+
+## Model comparison
+
+The default forecast still uses five-match form. The app also shows three experimental models, a forecast with every feature, and team statistics. Choose the ground to see how the full model responds. Training ends on 31 May 2026. The season tracker can incorporate later verified results and lineups.
+
+| Model | 2019–25 accuracy | 2026 accuracy | 2026 Brier score |
+|---|---:|---:|---:|
+| Even split | 50.00% | 50.00% | 0.25000 |
+| Five-match form | 51.28% | 52.05% | 0.25002 |
+| Logistic regression | 53.10% | 53.42% | 0.25321 |
+| Random forest | 54.59% | 47.95% | 0.25621 |
+| XGBoost | 53.74% | 46.58% | 0.25148 |
+
+An exact 50/50 forecast earns half credit for accuracy. The default tied on 20 of 73 matches in 2026. Lower Brier scores indicate better probability estimates. None of the three challengers beat the default on that measure. Logistic regression picked 39 winners, just one more than the default's 38 points with tie credit. The paired bootstrap intervals for all accuracy differences include zero. They are approximate because matches share teams.
+
+### How the comparison works
+
+The search tested 16 feature sets and two settings for each of three algorithms. Each season from 2019 through 2025 used training matches from earlier seasons only. We selected by pooled accuracy across 468 matches, breaking ties with Brier score and then log loss. These selection scores can be optimistic. The three family winners all used only team batting and bowling rates. The strongest full-feature configuration reached 52.24% during selection.
+
+The 2026 comparison uses each selected configuration fitted through 2025. The historical baseline retains its original coefficient fitted through 2024. Earlier project work already examined 2026, so future matches are needed for independent confirmation. The app's experimental forecasts refit through 2026 after evaluation. Keep these settings fixed when collecting new results.
+
+### What the features measure
+
+- Five- and ten-match win rates use half credit for missing early history. Head-to-head compares historical wins with four neutral games of smoothing.
+- Home advantage flags a primary ground by stadium name. Relocations, shared grounds and special hosting arrangements can make this approximate. Unknown grounds are neutral.
+- Ten-match batting and bowling strength use runs per over, wickets lost, bowling economy and wickets taken per 120 legal balls. Rates include a neutral prior of 120 balls.
+- Player estimates use stable Cricsheet IDs and the previous recorded squad. They pool up to 20 recent appearances per player for strike rate and a bowling score that credits 15 runs per wicket and subtracts runs conceded, per ball. Transfers and lineup changes can make the proxy stale.
+- Elo tracks opponent strength. The comparison excludes super overs from rate statistics and uses only decided games between franchises in the project's current-team cohort. That retrospective filter limits generalization.
+
+Results enter history only after the final recorded match date. Both team orders are included in training and averaged at prediction time. The current match's lineup, toss, deliveries and outcome are unavailable to its feature calculation. The app reads a precomputed snapshot, so it needs no training libraries to serve forecasts.
+
+### Reproduce the experiment
+
+For a fresh checkout, extract the Cricsheet files as described below and run `python build_dataset.py` first. Then run these commands from the project root.
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements-ml.txt
+.\.venv\Scripts\python -m src.ipl_predictor.compare
+.\.venv\Scripts\python -m unittest discover -s tests -v
+node --test tests/fixture.test.cjs
+.\.venv\Scripts\python app.py
+```
+
+[model_results.json](model_results.json) contains all 96 configurations, season scores, tie counts, log loss and paired accuracy intervals. [model_snapshot.json](model_snapshot.json) stores forecasts for every pairing and three ground choices. After changing training data or features, regenerate the models, run the season sync and restart Flask. A missing snapshot or mismatched cutoff disables experimental forecasts. The JSON prediction endpoint accepts optional `home` values `a`, `b` or `neutral` and returns comparisons under `experiment.forecasts`.
+
 ## Does recent form help?
 
-Run `python -m src.ipl_predictor.backtest` to reproduce a six-season historical evaluation. Before each season from 2021 through 2026, fit the model using only earlier seasons. Update each team's last-five history after each match day. Over 422 matches the model scored 0.25038 on Brier score, beating a constant 0.25000 in two of six seasons. Recent form alone has not shown a reliable advantage in this dataset. This retrospective analysis uses a cohort selected for the 2027 project. Its annually refitted models differ from the frozen coefficient used by the app.
+Run `python -m src.ipl_predictor.backtest` to reproduce a six-season historical evaluation. Before each season from 2021 through 2026, fit the model using only earlier seasons. Update each team's last-five history after each match day. Over 422 matches the model scored 0.25038 on Brier score, beating a constant 0.25000 in two of six seasons. Recent form alone has not shown a reliable advantage in this dataset. This retrospective analysis uses a cohort selected for the 2027 project. The app now uses a separate fit through 2026.
 
 The GitHub Actions workflow runs the data-independent model and selector tests on pushes and pull requests. For the complete integration suite, run the local tests below with the SQLite dataset available.
 

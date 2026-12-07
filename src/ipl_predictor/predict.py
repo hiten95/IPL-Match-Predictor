@@ -7,6 +7,7 @@ import sqlite3
 
 from .dataset import DATABASE
 from .form import features, fit, probability
+from .five_match import FiveMatchRule, replay
 
 
 @dataclass
@@ -19,6 +20,8 @@ class Snapshot:
     strength: dict
     strength_scores: dict
     recent: dict
+    rule: FiveMatchRule
+    rule_scores: dict
 
     def strength_prediction(self, a, b):
         return self.strength[a] / (self.strength[a] + self.strength[b])
@@ -29,13 +32,15 @@ class Snapshot:
         return probability(self.weight, (self.form[a] - self.form[b]) / 5)
 
 
-def load():
+def load(updates=()):
     with closing(sqlite3.connect(DATABASE.as_uri() + "?mode=ro", uri=True)) as db:
         rows = db.execute("""SELECT match_date, team_a, team_b, Winner, split
             FROM season_split ORDER BY match_date, match_id""").fetchall()
     samples = list(features(rows))
-    weight = fit([(x,y) for split,x,y in samples if split == "train"])
-    errors = [(probability(weight,x)-y)**2 for split,x,y in samples if split == "test"]
+    historical_weight = fit([(x,y) for split,x,y in samples if split == "train"])
+    errors = [(probability(historical_weight,x)-y)**2 for split,x,y in samples if split == "test"]
+    weight = fit([(x,y) for _,x,y in samples])
+    rows.extend(updates)
     history = defaultdict(lambda: deque(maxlen=5))
     recent = defaultdict(lambda: deque(maxlen=5))
     for date,a,b,winner,_ in rows:
@@ -58,9 +63,10 @@ def load():
         for _, a, b, winner, _ in games:
             records[a].append(int(a == winner))
             records[b].append(int(b == winner))
+    rule, rule_scores = replay(rows)
     return Snapshot(weight, form, rows[-1][0], len(errors), sum(errors)/len(errors),
                     {team: odds(team) for team in records},
-                    {s: sum(v)/len(v) for s,v in losses.items()}, dict(recent))
+                    {s: sum(v)/len(v) for s,v in losses.items()}, dict(recent), rule, rule_scores)
 
 
 if __name__ == "__main__":

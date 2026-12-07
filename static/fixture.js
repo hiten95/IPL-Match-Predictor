@@ -7,11 +7,15 @@ function syncFixture(doc) {
   });
   const forecast = doc.querySelector('#forecast');
   const same = picks[0] === picks[1];
-  const changed = forecast && (forecast.dataset.a !== picks[0] || forecast.dataset.b !== picks[1]);
+  const home = doc.querySelector('#home');
+  const toss = doc.querySelector('#toss');
+  const changed = forecast && (forecast.dataset.a !== picks[0] || forecast.dataset.b !== picks[1]
+    || (home && home.value !== forecast.dataset.home)
+    || (toss && toss.value !== forecast.dataset.toss));
   if (forecast) forecast.hidden = Boolean(changed);
   doc.querySelector('form button').disabled = same;
   doc.querySelector('#fixture-notice').textContent = same ? 'Choose two different teams.'
-    : changed ? 'Teams changed. Select Estimate win chances for this fixture.' : '';
+    : changed ? 'Fixture changed. Select Estimate win chances again.' : '';
 }
 if (typeof document !== 'undefined') {
   document.querySelector('form').addEventListener('change', () => syncFixture(document));

@@ -7,19 +7,36 @@ import sqlite3
 from .dataset import DATABASE
 
 
-def forecasts(rows, k=20):
-    ratings = defaultdict(lambda: 1500.0)
-    for _, day in groupby(rows, key=lambda row: row[0]):
+class Ratings:
+    def __init__(self, k=20):
+        self.k = k
+        self.values = {}
+
+    def rating(self, team):
+        return self.values.get(team, 1500.0)
+
+    def probability(self, a, b):
+        return 1 / (1 + 10 ** ((self.rating(b) - self.rating(a)) / 400))
+
+    def update_day(self, games):
         changes = defaultdict(float)
-        for _, a, b, winner, split in day:
-            p = 1 / (1 + 10 ** ((ratings[b] - ratings[a]) / 400))
-            y = int(winner == a)
-            yield split, p, y
-            delta = k * (y - p)
+        for a, b, winner in games:
+            if winner not in (a, b):
+                continue
+            delta = self.k * (int(winner == a) - self.probability(a, b))
             changes[a] += delta
             changes[b] -= delta
         for team, delta in changes.items():
-            ratings[team] += delta
+            self.values[team] = self.rating(team) + delta
+
+
+def forecasts(rows, k=20):
+    ratings = Ratings(k)
+    for _, day in groupby(rows, key=lambda row: row[0]):
+        games = list(day)
+        for _, a, b, winner, split in games:
+            yield split, ratings.probability(a, b), int(winner == a)
+        ratings.update_day((a, b, winner) for _, a, b, winner, _ in games)
 
 
 def main():

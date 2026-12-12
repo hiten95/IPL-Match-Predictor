@@ -4,12 +4,23 @@
 {% set a=a if a in teams else teams[0] %}
 {% set b=b if b in teams else teams[1] %}
 {% set labels={'Logistic':'Logistic regression','Forest':'Random forest','XGBoost':'XGBoost'} %}
+{% set stars = {'MI':(6,'Rohit Sharma'),'CSK':(57,'MS Dhoni'),'RCB':(2,'Virat Kohli'),'GT':(62,'Shubman Gill'),'DC':(19,'KL Rahul'),'KKR':(152,'Rinku Singh'),'SRH':(212,'Abhishek Sharma'),'LSG':(136,'Nicholas Pooran'),'RR':(533,'Yashasvi Jaiswal'),'PBKS':(12,'Shreyas Iyer')} %}
 {% macro picker(key,t) %}
+{% set star = stars[clubs[t][1]] %}
 <div class="team-picker">
+<div class="team-art">
 <img src="{{ logo(t) }}" alt="{{ t }} logo">
+<img class="portrait" src="{{ url_for('static',filename='players/' ~ star[0] ~ '.png') }}" alt="">
+</div>
+<span class="player-name">{{ star[1] }}</span>
 <label><span>{{ t }}</span>{{ icon('down') }}
 <select name="{{ key }}" aria-label="{{ 'First' if key=='a' else 'Second' }} team">
-{% for team in teams %}<option data-logo="{{ logo(team) }}" data-code="{{ clubs[team][1] }}" {% if t==team %}selected{% endif %}>{{ team }}</option>{% endfor %}
+{% for team in teams %}
+{% set player = stars[clubs[team][1]] %}
+<option data-logo="{{ logo(team) }}" data-code="{{ clubs[team][1] }}"
+ data-photo="{{ url_for('static',filename='players/' ~ player[0] ~ '.png') }}"
+ data-player="{{ player[1] }}" {% if t==team %}selected{% endif %}>{{ team }}</option>
+{% endfor %}
 </select></label>
 <div class="formdots" aria-label="Last five matches, newest first">{% for date,opp,result in model.recent[t] %}<b class="{{ result }}" title="{{ result }} vs {{ opp }} · {{ date }}">{{ result[0] }}</b>{% endfor %}</div>
 </div>

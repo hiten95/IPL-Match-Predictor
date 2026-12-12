@@ -3,6 +3,12 @@ function syncFixture(doc) {
     const select = picker.querySelector('select'), img = picker.querySelector('img');
     img.src = select.selectedOptions[0].dataset.logo;
     img.alt = select.value + ' logo';
+    const portrait = picker.querySelector('.portrait');
+    if (portrait) {
+      const {photo, player} = select.selectedOptions[0].dataset;
+      portrait.src = photo;
+      picker.querySelector('.player-name').textContent = player;
+    }
     const label = picker.querySelector('label span');
     if (label) label.textContent = select.value;
     if (select.name) {

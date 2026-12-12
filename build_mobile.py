@@ -9,13 +9,18 @@ from app import create_app
 OUTPUT = Path(__file__).resolve().parent / "dist/mobile"
 LIVE = "https://ipl-match-predictor-hiten95.onrender.com"
 REPORTS = {"evaluation": "model", "monitoring": "year"}
+SNAPSHOTS = ("/metrics", "/api/season/2027")
 
 
 def save_page(response, target):
     if response.status_code != 200:
         raise RuntimeError(f"Failed to render {target} ({response.status_code})")
     html = response.get_data(as_text=True)
-    for path in ("/docs", "/openapi.json", "/api/", "/metrics"):
+    for path in SNAPSHOTS:
+        html = html.replace(f'href="{path}"', f'href="{path}.json"')
+    if (OUTPUT / "evaluation") in target.parents:
+        html = html.replace("</main>", '<p><a href="/metrics.json">View model metrics as JSON</a></p></main>')
+    for path in ("/docs", "/openapi.json"):
         html = html.replace(f'href="{path}', f'href="{LIVE}{path}')
     for section, parameter in REPORTS.items():
         html = html.replace(f'href="/{section}"', f'href="/{section}/"')
@@ -33,6 +38,13 @@ def main():
     folder = OUTPUT / "fixtures"
     folder.mkdir(parents=True, exist_ok=True)
     copytree("static", OUTPUT / "static", dirs_exist_ok=True)
+    for path in SNAPSHOTS:
+        response = client.get(path)
+        if response.status_code != 200 or not isinstance(response.get_json(), dict):
+            raise RuntimeError(f"Could not export {path}")
+        target = OUTPUT / (path.lstrip("/") + ".json")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(response.data)
     save_page(client.get("/"), OUTPUT / "index.html")
     tracker = OUTPUT / "season/2027"
     tracker.mkdir(parents=True, exist_ok=True)

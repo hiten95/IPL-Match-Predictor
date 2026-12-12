@@ -44,6 +44,7 @@ def add_result(history,f):
         # Update wins immediately. Empty counters contribute no invented deliveries.
         g = cricket.Game(date(f),date(f),a,b,"",winner,{a:[],b:[]},{a:Counter(),b:Counter()},{})
     history.update(g)
+    return g
 
 
 def player_keys(players,ids):
@@ -74,8 +75,7 @@ def prepare(squads,fixtures,ids):
     if not rows or max(r[0] for r in rows)!=2026:
         raise ValueError("Expected training seasons ending in 2026")
     results = completed(fixtures)
-    for f in results:
-        add_result(history,f)
+    new_games = [add_result(history, f) for f in results]
     for team,players in squads["teams"].items():
         history.squad[team] = player_keys(players,ids)
     updates = [(date(f),f["a"],f["b"],f["result"],"live") for f in results]
@@ -83,6 +83,17 @@ def prepare(squads,fixtures,ids):
     toss_model,_ = toss.load()
     report = json.loads(season.read(ROOT/"model_results.json"))
     snapshot = compare.export(history,rows,report,form.cutoff)
+    from .monitoring import compare as drift_report
+    if results:
+        # Rebuild with the same date boundary used in historical evaluation.
+        combined, _ = cricket.build(matches + new_games)
+        current = [list(x) for _, x, _ in combined[len(matches):]]
+        for vector, fixture in zip(current, results):
+            if not fixture.get("cricsheet_id"):
+                vector[cricket.NAMES.index("home")] = {"neutral":0,"a":1,"b":-1}[fixture.get("home","neutral")]
+        snapshot["monitoring"] = drift_report(
+            [x for year,x,_ in rows if 2024 <= year <= 2026], current, 2027,
+            sum(not f.get("cricsheet_id") for f in results))
     config = snapshot["configs"]["All features"]
     _,x,y = map(np.asarray,zip(*rows))
     lineup_model = compare.train(config,x,y)

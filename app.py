@@ -38,6 +38,17 @@ def create_app():
         model = current(tuple(map(tuple,state["updates"])))
         return model, state["snapshot"] or snapshot(model.cutoff), state
 
+    @app.get("/monitoring")
+    def monitoring():
+        reports = json.loads((ROOT / "static/monitoring.json").read_text(encoding="utf8"))
+        latest = (season.published().get("snapshot") or {}).get("monitoring")
+        if latest:
+            reports["2027"] = latest
+        year = request.args.get("year")
+        if year not in reports:
+            year = max(reports)
+        return render_template("monitoring.html", reports=reports, report=reports[year])
+
     @app.get("/evaluation")
     def evaluation():
         data = json.loads((ROOT / "static/evaluation.json").read_text(encoding="utf8"))

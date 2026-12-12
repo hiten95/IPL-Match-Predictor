@@ -38,13 +38,13 @@
   <nav aria-label="Main">
     <a href="/" {% if request.endpoint=='index' %}aria-current="page"{% endif %}>{{ icon('predict') }}Predictor</a>
     <a href="/season/2027" {% if request.endpoint=='dashboard' %}aria-current="page"{% endif %}>{{ icon('calendar') }}Season tracker</a>
-    <a href="/evaluation" {% if request.endpoint=='evaluation' %}aria-current="page"{% endif %}>{{ icon('chart') }}Evaluation</a>
+    <a href="/evaluation" {% if request.endpoint in ('evaluation','monitoring') %}aria-current="page"{% endif %}>{{ icon('chart') }}Evaluation</a>
     <a href="/season/2027#squads">{{ icon('users') }}Squads</a>
   </nav>
   <button type="button" class="help" data-help>{{ icon('help') }}How it works</button>
 </div></header>
 <main id="main" class="wrap">{% block content %}{% endblock %}</main>
-<footer class="wrap">IPL Match Lab <span>Independent cricket analytics · For educational use</span></footer>
+<footer class="wrap">IPL Match Lab <a href="/monitoring">Data monitoring</a><span>Independent cricket analytics · For educational use</span></footer>
 <dialog id="guide" aria-labelledby="guide-title">
   <form method="dialog"><button aria-label="Close help" class="close">{{ icon('close') }}</button></form>
   <h2 id="guide-title">How it works</h2>

@@ -262,3 +262,16 @@ exercise sync2027.sync and season.published with an explicit postgres_url.
 It checks transaction rollback, duplicate prevention, immutable records and
 reads after reconnecting. The database is discarded after the job. No Render
 credentials, remote database or migration of live data are needed.
+
+### Feature monitoring
+
+Open /monitoring for seasonal data quality checks and feature drift. After rebuilding
+the historical database with the raw match files present, run
+`python -m src.ipl_predictor.monitoring` and commit static/monitoring.json.
+The report uses three earlier seasons as a rolling reference. A KS distance of
+0.20 triggers review once both samples have 30 rows. Three flags prompt a
+retraining review. These descriptive rules do not trigger automatic training.
+
+The season sync adds a 2027 comparison to new snapshots that have completed
+results. Only a server reading that ledger sees those updates. The free Render
+demo defaults to the checked-in reports. No visitor inputs are collected.

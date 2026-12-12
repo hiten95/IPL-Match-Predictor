@@ -1,0 +1,722 @@
+{
+  "2019": {
+    "year": 2019,
+    "reference": 123,
+    "current": 59,
+    "rejected": 0,
+    "missing": 0,
+    "flags": 1,
+    "total": 11,
+    "enough": true,
+    "status": "Inspect flagged features",
+    "features": [
+      {
+        "name": "home",
+        "reference": 0.5121951219512195,
+        "current": 0,
+        "gap": 0.32010472647099353,
+        "flag": true
+      },
+      {
+        "name": "wickets_taken",
+        "reference": -0.0354280658381288,
+        "current": -0.3279072990312077,
+        "gap": 0.19553534518396037,
+        "flag": false
+      },
+      {
+        "name": "player_bowl",
+        "reference": -0.013464024505600834,
+        "current": 0.002570105600521666,
+        "gap": 0.17334986909191127,
+        "flag": false
+      },
+      {
+        "name": "player_bat",
+        "reference": -0.5247530408468738,
+        "current": 0.6076984481223777,
+        "gap": 0.1455146754857379,
+        "flag": false
+      },
+      {
+        "name": "economy",
+        "reference": 0.016220445748988344,
+        "current": 0.08974964067660651,
+        "gap": 0.11671489596251905,
+        "flag": false
+      },
+      {
+        "name": "form5",
+        "reference": -0.032520325203252036,
+        "current": -0.07457627118644067,
+        "gap": 0.11533691608102523,
+        "flag": false
+      },
+      {
+        "name": "wickets_lost",
+        "reference": 0.05073864604264579,
+        "current": 0.1406186412970648,
+        "gap": 0.10803362270910843,
+        "flag": false
+      },
+      {
+        "name": "bat_rate",
+        "reference": 0.020648410967509804,
+        "current": 0.10642645110889072,
+        "gap": 0.10334849111202982,
+        "flag": false
+      },
+      {
+        "name": "elo",
+        "reference": -4.437342341673609,
+        "current": -1.6596931550860918,
+        "gap": 0.09301364200082685,
+        "flag": false
+      },
+      {
+        "name": "h2h",
+        "reference": -0.0011192290139877426,
+        "current": -0.0077983375982904266,
+        "gap": 0.07551329750585645,
+        "flag": false
+      },
+      {
+        "name": "form10",
+        "reference": -0.016260162601626015,
+        "current": -0.016949152542372885,
+        "gap": 0.07509990354140827,
+        "flag": false
+      }
+    ]
+  },
+  "2020": {
+    "year": 2020,
+    "reference": 150,
+    "current": 60,
+    "rejected": 0,
+    "missing": 0,
+    "flags": 1,
+    "total": 11,
+    "enough": true,
+    "status": "Inspect flagged features",
+    "features": [
+      {
+        "name": "home",
+        "reference": 0.24666666666666667,
+        "current": 0,
+        "gap": 0.56,
+        "flag": true
+      },
+      {
+        "name": "h2h",
+        "reference": -0.0019398998682501384,
+        "current": -0.02519375528357659,
+        "gap": 0.17666666666666664,
+        "flag": false
+      },
+      {
+        "name": "elo",
+        "reference": -3.6295791804611297,
+        "current": 2.05304593738357,
+        "gap": 0.16666666666666669,
+        "flag": false
+      },
+      {
+        "name": "form5",
+        "reference": -0.04533333333333333,
+        "current": 0.04999999999999999,
+        "gap": 0.14666666666666672,
+        "flag": false
+      },
+      {
+        "name": "form10",
+        "reference": -0.016666666666666666,
+        "current": 0.06333333333333332,
+        "gap": 0.14,
+        "flag": false
+      },
+      {
+        "name": "bat_rate",
+        "reference": 0.061483001967733236,
+        "current": -0.06885812150769441,
+        "gap": 0.13666666666666671,
+        "flag": false
+      },
+      {
+        "name": "economy",
+        "reference": 0.04209524020634996,
+        "current": -0.07488585170900465,
+        "gap": 0.13333333333333333,
+        "flag": false
+      },
+      {
+        "name": "wickets_taken",
+        "reference": -0.1561870455761646,
+        "current": -0.01896721128235752,
+        "gap": 0.09666666666666668,
+        "flag": false
+      },
+      {
+        "name": "player_bat",
+        "reference": -0.14906369619946133,
+        "current": 0.1830640019962871,
+        "gap": 0.09666666666666666,
+        "flag": false
+      },
+      {
+        "name": "wickets_lost",
+        "reference": 0.0773964856424468,
+        "current": 0.10432290021188055,
+        "gap": 0.07666666666666666,
+        "flag": false
+      },
+      {
+        "name": "player_bowl",
+        "reference": -0.011150988496787254,
+        "current": -0.017112101417882393,
+        "gap": 0.07666666666666666,
+        "flag": false
+      }
+    ]
+  },
+  "2021": {
+    "year": 2021,
+    "reference": 179,
+    "current": 60,
+    "rejected": 0,
+    "missing": 0,
+    "flags": 1,
+    "total": 11,
+    "enough": true,
+    "status": "Inspect flagged features",
+    "features": [
+      {
+        "name": "home",
+        "reference": 0.055865921787709494,
+        "current": 0,
+        "gap": 0.3184357541899442,
+        "flag": true
+      },
+      {
+        "name": "wickets_lost",
+        "reference": 0.09232417000278853,
+        "current": -0.15993655744859334,
+        "gap": 0.19050279329608943,
+        "flag": false
+      },
+      {
+        "name": "player_bat",
+        "reference": 0.14817108661937853,
+        "current": 1.7174080976076496,
+        "gap": 0.17374301675977652,
+        "flag": false
+      },
+      {
+        "name": "form5",
+        "reference": -0.01452513966480447,
+        "current": 0.01333333333333333,
+        "gap": 0.15800744878957168,
+        "flag": false
+      },
+      {
+        "name": "form10",
+        "reference": 0.011173184357541898,
+        "current": 0.03,
+        "gap": 0.11843575418994412,
+        "flag": false
+      },
+      {
+        "name": "bat_rate",
+        "reference": 0.032237722358302516,
+        "current": 0.0691767314205839,
+        "gap": 0.10772811918063313,
+        "flag": false
+      },
+      {
+        "name": "economy",
+        "reference": 0.0006210002865464676,
+        "current": 0.06323012506233502,
+        "gap": 0.10670391061452514,
+        "flag": false
+      },
+      {
+        "name": "wickets_taken",
+        "reference": -0.12409113776403893,
+        "current": -0.05840229409808189,
+        "gap": 0.10633147113594041,
+        "flag": false
+      },
+      {
+        "name": "elo",
+        "reference": -1.6738051717224858,
+        "current": 5.738344940429431,
+        "gap": 0.10623836126629423,
+        "flag": false
+      },
+      {
+        "name": "h2h",
+        "reference": -0.009491378237251892,
+        "current": 0.005057404276262333,
+        "gap": 0.09022346368715084,
+        "flag": false
+      },
+      {
+        "name": "player_bowl",
+        "reference": -0.006959518128186513,
+        "current": -0.0046031541882017935,
+        "gap": 0.08752327746741162,
+        "flag": false
+      }
+    ]
+  },
+  "2022": {
+    "year": 2022,
+    "reference": 179,
+    "current": 74,
+    "rejected": 0,
+    "missing": 0,
+    "flags": 1,
+    "total": 11,
+    "enough": true,
+    "status": "Inspect flagged features",
+    "features": [
+      {
+        "name": "economy",
+        "reference": 0.02567533631910395,
+        "current": 0.1299362567737982,
+        "gap": 0.20526951532538124,
+        "flag": true
+      },
+      {
+        "name": "wickets_taken",
+        "reference": -0.13401508919367383,
+        "current": -0.08846772462047787,
+        "gap": 0.18979314510040768,
+        "flag": false
+      },
+      {
+        "name": "elo",
+        "reference": 2.064589701221791,
+        "current": 1.275093356617949,
+        "gap": 0.1885097387890684,
+        "flag": false
+      },
+      {
+        "name": "h2h",
+        "reference": -0.00932001664099436,
+        "current": 0.027114436211004393,
+        "gap": 0.17446776385323873,
+        "flag": false
+      },
+      {
+        "name": "bat_rate",
+        "reference": 0.035185906202223026,
+        "current": 0.09273242989074279,
+        "gap": 0.16744677638532385,
+        "flag": false
+      },
+      {
+        "name": "home",
+        "reference": 0,
+        "current": -0.06756756756756757,
+        "gap": 0.15642458100558654,
+        "flag": false
+      },
+      {
+        "name": "player_bat",
+        "reference": 0.8373325944997569,
+        "current": 1.6601559817995715,
+        "gap": 0.14102370526951524,
+        "flag": false
+      },
+      {
+        "name": "form5",
+        "reference": -0.0033519553072625715,
+        "current": 0.018918918918918913,
+        "gap": 0.13483315717952593,
+        "flag": false
+      },
+      {
+        "name": "player_bowl",
+        "reference": -0.006431726848794821,
+        "current": 0.009736104397255033,
+        "gap": 0.11792239166540841,
+        "flag": false
+      },
+      {
+        "name": "wickets_lost",
+        "reference": 0.027707711744827127,
+        "current": 0.028105642310866465,
+        "gap": 0.09421712215008306,
+        "flag": false
+      },
+      {
+        "name": "form10",
+        "reference": 0.025698324022346366,
+        "current": 0.020270270270270268,
+        "gap": 0.05911218481050884,
+        "flag": false
+      }
+    ]
+  },
+  "2023": {
+    "year": 2023,
+    "reference": 194,
+    "current": 73,
+    "rejected": 0,
+    "missing": 0,
+    "flags": 2,
+    "total": 11,
+    "enough": true,
+    "status": "Inspect flagged features",
+    "features": [
+      {
+        "name": "home",
+        "reference": -0.02577319587628866,
+        "current": 0,
+        "gap": 0.4657534246575342,
+        "flag": true
+      },
+      {
+        "name": "form5",
+        "reference": 0.0268041237113402,
+        "current": -0.03561643835616438,
+        "gap": 0.20011297839288233,
+        "flag": true
+      },
+      {
+        "name": "player_bat",
+        "reference": 1.2210302506670334,
+        "current": 0.24056009464941197,
+        "gap": 0.14235277503177513,
+        "flag": false
+      },
+      {
+        "name": "form10",
+        "reference": 0.03659793814432989,
+        "current": -0.004109589041095892,
+        "gap": 0.13649202090100265,
+        "flag": false
+      },
+      {
+        "name": "wickets_taken",
+        "reference": -0.057674133735782104,
+        "current": -0.014696278412710618,
+        "gap": 0.11552040672221431,
+        "flag": false
+      },
+      {
+        "name": "elo",
+        "reference": 2.8960843353531356,
+        "current": -4.609459858363738,
+        "gap": 0.10231605705408842,
+        "flag": false
+      },
+      {
+        "name": "bat_rate",
+        "reference": 0.035470703127259466,
+        "current": 0.08207340939719938,
+        "gap": 0.10012710069199265,
+        "flag": false
+      },
+      {
+        "name": "economy",
+        "reference": 0.04595845052814891,
+        "current": 0.05417191523538808,
+        "gap": 0.09518429600338929,
+        "flag": false
+      },
+      {
+        "name": "h2h",
+        "reference": 0.004114882573069431,
+        "current": 0.0031774702765605314,
+        "gap": 0.0869227510238667,
+        "flag": false
+      },
+      {
+        "name": "wickets_lost",
+        "reference": -0.006479391253601283,
+        "current": -0.0913469315070784,
+        "gap": 0.08543990961728569,
+        "flag": false
+      },
+      {
+        "name": "player_bowl",
+        "reference": -0.0030022866544751484,
+        "current": -0.002551244203998611,
+        "gap": 0.06397401496963706,
+        "flag": false
+      }
+    ]
+  },
+  "2024": {
+    "year": 2024,
+    "reference": 207,
+    "current": 71,
+    "rejected": 0,
+    "missing": 0,
+    "flags": 1,
+    "total": 11,
+    "enough": true,
+    "status": "Inspect flagged features",
+    "features": [
+      {
+        "name": "home",
+        "reference": -0.024154589371980676,
+        "current": 0.08450704225352113,
+        "gap": 0.3146220317071512,
+        "flag": true
+      },
+      {
+        "name": "wickets_lost",
+        "reference": -0.06852513002863866,
+        "current": 0.05039008879725082,
+        "gap": 0.1755460298020004,
+        "flag": false
+      },
+      {
+        "name": "bat_rate",
+        "reference": 0.08214571296205582,
+        "current": 0.10426053746422898,
+        "gap": 0.16289038579301907,
+        "flag": false
+      },
+      {
+        "name": "player_bowl",
+        "reference": 0.0012465780058592572,
+        "current": -0.013772236887839701,
+        "gap": 0.14764918010478328,
+        "flag": false
+      },
+      {
+        "name": "economy",
+        "reference": 0.08388232037287197,
+        "current": 0.087594537744986,
+        "gap": 0.13431312512757698,
+        "flag": false
+      },
+      {
+        "name": "form5",
+        "reference": -0.0019323671497584575,
+        "current": 0.0676056338028169,
+        "gap": 0.13104715248009802,
+        "flag": false
+      },
+      {
+        "name": "player_bat",
+        "reference": 1.176120364343161,
+        "current": 0.17219739856826152,
+        "gap": 0.12873375518813363,
+        "flag": false
+      },
+      {
+        "name": "wickets_taken",
+        "reference": -0.053737089816078026,
+        "current": -0.054453048726873045,
+        "gap": 0.12111315234401576,
+        "flag": false
+      },
+      {
+        "name": "h2h",
+        "reference": 0.0122795549100434,
+        "current": -0.015468397949551987,
+        "gap": 0.1103626590460638,
+        "flag": false
+      },
+      {
+        "name": "elo",
+        "reference": 0.4935605563040639,
+        "current": 1.6350413783205844,
+        "gap": 0.09171939851670408,
+        "flag": false
+      },
+      {
+        "name": "form10",
+        "reference": 0.014492753623188404,
+        "current": 0.01690140845070422,
+        "gap": 0.05912771313873588,
+        "flag": false
+      }
+    ]
+  },
+  "2025": {
+    "year": 2025,
+    "reference": 218,
+    "current": 71,
+    "rejected": 0,
+    "missing": 0,
+    "flags": 1,
+    "total": 11,
+    "enough": true,
+    "status": "Inspect flagged features",
+    "features": [
+      {
+        "name": "wickets_taken",
+        "reference": -0.0526862679158313,
+        "current": 0.09721127943280856,
+        "gap": 0.22825946504716366,
+        "flag": true
+      },
+      {
+        "name": "economy",
+        "reference": 0.09077543574925873,
+        "current": 0.04192953623956644,
+        "gap": 0.19550329499935393,
+        "flag": false
+      },
+      {
+        "name": "home",
+        "reference": 0.0045871559633027525,
+        "current": 0.19718309859154928,
+        "gap": 0.19511564801653958,
+        "flag": false
+      },
+      {
+        "name": "form5",
+        "reference": 0.016513761467889902,
+        "current": 0.08732394366197184,
+        "gap": 0.18762113968212957,
+        "flag": false
+      },
+      {
+        "name": "form10",
+        "reference": 0.011009174311926603,
+        "current": 0.04507042253521126,
+        "gap": 0.13748546323814448,
+        "flag": false
+      },
+      {
+        "name": "player_bowl",
+        "reference": -0.0020348528464754355,
+        "current": 0.010960873926379629,
+        "gap": 0.12604987724512218,
+        "flag": false
+      },
+      {
+        "name": "wickets_lost",
+        "reference": -0.004636753047742185,
+        "current": -0.09668044250500091,
+        "gap": 0.11836154541930477,
+        "flag": false
+      },
+      {
+        "name": "h2h",
+        "reference": 0.005230125483417673,
+        "current": 0.003389943483468842,
+        "gap": 0.09452125597622435,
+        "flag": false
+      },
+      {
+        "name": "elo",
+        "reference": -0.5781913917892805,
+        "current": 1.4992381906527557,
+        "gap": 0.08638066933712368,
+        "flag": false
+      },
+      {
+        "name": "bat_rate",
+        "reference": 0.09291769200858155,
+        "current": 0.11987744848444119,
+        "gap": 0.08153508205194468,
+        "flag": false
+      },
+      {
+        "name": "player_bat",
+        "reference": 0.7001763525730365,
+        "current": 0.21702028358437592,
+        "gap": 0.06189430158935262,
+        "flag": false
+      }
+    ]
+  },
+  "2026": {
+    "year": 2026,
+    "reference": 215,
+    "current": 73,
+    "rejected": 0,
+    "missing": 0,
+    "flags": 0,
+    "total": 11,
+    "enough": true,
+    "status": "No drift flags",
+    "features": [
+      {
+        "name": "wickets_taken",
+        "reference": 0.00913026072555138,
+        "current": -0.02490387400323938,
+        "gap": 0.15406180312201337,
+        "flag": false
+      },
+      {
+        "name": "elo",
+        "reference": -0.5300312570392824,
+        "current": -8.711527740469545,
+        "gap": 0.15393437400446008,
+        "flag": false
+      },
+      {
+        "name": "player_bat",
+        "reference": 0.2102108946150899,
+        "current": 0.568444088976762,
+        "gap": 0.15278751194647977,
+        "flag": false
+      },
+      {
+        "name": "wickets_lost",
+        "reference": -0.046302051689613856,
+        "current": 0.07801908782928167,
+        "gap": 0.13246256769671877,
+        "flag": false
+      },
+      {
+        "name": "bat_rate",
+        "reference": 0.10188444599233087,
+        "current": 0.05612646353023207,
+        "gap": 0.12953169799299138,
+        "flag": false
+      },
+      {
+        "name": "form10",
+        "reference": 0.019069767441860463,
+        "current": -0.008219178082191778,
+        "gap": 0.12513539343740043,
+        "flag": false
+      },
+      {
+        "name": "player_bowl",
+        "reference": -0.001794639986770064,
+        "current": 0.006131858508790588,
+        "gap": 0.11366677285759796,
+        "flag": false
+      },
+      {
+        "name": "economy",
+        "reference": 0.06116632123296071,
+        "current": 0.11298054533623349,
+        "gap": 0.10309015610066902,
+        "flag": false
+      },
+      {
+        "name": "h2h",
+        "reference": -0.002909836915827835,
+        "current": -0.018501251191080332,
+        "gap": 0.09525326537113732,
+        "flag": false
+      },
+      {
+        "name": "form5",
+        "reference": 0.03906976744186046,
+        "current": 0.008219178082191787,
+        "gap": 0.07989805670595729,
+        "flag": false
+      },
+      {
+        "name": "home",
+        "reference": 0.09302325581395349,
+        "current": 0.0547945205479452,
+        "gap": 0.03166613571201016,
+        "flag": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Data monitoring{% endblock %}
+{% block content %}
+{% set r=report %}
+{% set names={'form5':'Form · 5 matches','form10':'Form · 10 matches','h2h':'Head-to-head record','home':'Home advantage','bat_rate':'Scoring rate','wickets_lost':'Wickets lost','economy':'Bowling economy','wickets_taken':'Wickets taken','player_bat':'Squad strike rate','player_bowl':'Squad bowling score','elo':'Elo rating'} %}
+<style>
+.monitor{margin:30px 0;font-variant-numeric:tabular-nums}
+.monitor a{color:#5032b3;font-weight:600}
+.monitor h1{margin:10px 0}
+.monitor p,.monitor small{color:#536079;line-height:1.65}
+.monitor section,.monitor article{padding:20px;background:white;border:1px solid var(--line);border-radius:16px}
+.monitor .years,.monitor .stats{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.monitor .years a{border-radius:10px;padding:8px 16px;background:#eae6ff;text-decoration:none}
+.monitor .years [aria-current]{color:white;background:#5936cd}
+.monitor article{flex:1 1 130px}
+.monitor strong{display:block;font-size:26px}
+.monitor .status{background:#24204b;color:white;border-radius:14px;padding:16px 20px}
+.monitor .status p{color:#e4e2ff}
+.monitor .scroll{overflow:auto;margin:12px 0}
+.monitor table{min-width:560px}
+.monitor .track{display:inline-block;width:90px;margin-right:9px;background:#ecebf5;border-radius:6px;overflow:hidden}
+.monitor i{display:block;height:9px;background:#6544d9}
+.monitor .warn{color:#954400;background:#fff6e8}
+.monitor .warn i{background:#d97518}
+@media(max-width:620px){.monitor section,.monitor article{padding:12px}.monitor .years a{padding:6px 10px}.monitor .scroll table{min-width:490px}.monitor .track{width:50px}}
+</style>
+<div class="monitor">
+<a href="/evaluation">← Model evaluation</a>
+<h1>Data monitoring</h1>
+<p>Compare {{ r.year }} with the previous three seasons ({{ r.year-3 }}–{{ r.year-1 }}). Each observation is a pre-match difference between the two teams.</p>
+<div class="years" role="group" aria-label="Comparison season">
+{% for year in reports %}<a href="?year={{ year }}" {% if year|int==r.year %}aria-current="page"{% endif %}>{{ year }}</a>{% endfor %}
+</div>
+<div class="status"><h2>{{ r.status }}</h2>
+<p>{% if r.rejected or r.missing %}Resolve incomplete records before interpreting drift.{% elif not r.enough %}Both groups need at least 30 valid matches for flags.{% elif r.flags>=3 %}Check source changes and validate on newer results before deciding whether to retrain.{% elif r.flags %}Inspect changes in data collection and season conditions before drawing conclusions.{% else %}No feature reached the review threshold. This does not establish model accuracy.{% endif %}</p></div>
+<div class="stats">
+{% for label,value in [('Reference matches',r.reference),('Matches in ' ~ r.year,r.current),('Drift flags', (r.flags ~ ' / ' ~ r.total) if r.enough else 'Pending'),('Rejected rows',r.rejected),('Pending scorecards',r.missing)] %}
+<article><small>{{ label }}</small><strong>{{ value }}</strong></article>{% endfor %}
+</div>
+<section><h2>Feature distributions</h2>
+<p>The KS distance measures the largest gap between cumulative distributions. It ranges from 0 (identical) to 1 (fully separated).</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Feature</th><th>Prior mean</th><th>{{ r.year }} mean</th><th>KS distance</th><th>Status</th></tr></thead>
+<tbody>{% for f in r.features %}<tr class="{{ 'warn' if f.flag else '' }}"><th>{{ names[f.name] }}</th><td>{{ '%.3f'|format(f.reference) }}</td><td>{{ '%.3f'|format(f.current) }}</td>
+<td><span class="track"><i style="width:{{ f.gap*100 }}%"></i></span>{{ '%.3f'|format(f.gap) }}</td><td>{{ 'Pending' if not r.enough else 'Review' if f.flag else 'Below limit' }}</td></tr>{% else %}<tr><td colspan="5">No comparable rows yet.</td></tr>{% endfor %}</tbody></table></div>
+<p>Review rules use a distance of at least 0.20 per feature and three flags for a retraining review. These are screening thresholds, not significance tests. Retraining requires a separate decision.</p>
+<p>Quality checks reject malformed vectors, non-finite values and invalid home codes. Counts cover supplied rows only. Historical reports use completed matches with results. The 2027 report appears after a season snapshot with results is published.</p>
+</section></div>
+{% endblock %}

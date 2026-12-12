@@ -2,7 +2,7 @@ from datetime import date
 from functools import lru_cache
 import json
 from flask import Flask, render_template, request
-from src.ipl_predictor import season
+from src.ipl_predictor import season, api_docs
 from src.ipl_predictor.dataset import ROOT
 from src.ipl_predictor.predict import load
 from src.ipl_predictor.experiment import compare, snapshot
@@ -26,6 +26,7 @@ def create_app():
     }
     app.jinja_env.filters["match_date"] = lambda value: date.fromisoformat(str(value)).strftime("%d %b %Y").lstrip("0")
     teams = sorted(season.TEAMS_2027)
+    api_docs.register(app, teams)
     toss_model, toss_report = load_toss()
     training = json.loads(season.read(ROOT / "recency_results.json"))
 
@@ -76,6 +77,8 @@ def create_app():
             return {"error": "Send a JSON object with team_a and team_b as team names."}, 400
         a, b = payload["team_a"], payload["team_b"]
         try:
+            if a not in teams or b not in teams:
+                raise ValueError("Choose two teams from the 2027 season.")
             p = model.predict(a, b)
             extra = compare(experiment, a, b, payload.get("home", "neutral"))
             post = toss_model.forecast(a, b, model.form, payload.get("toss", "unknown"))

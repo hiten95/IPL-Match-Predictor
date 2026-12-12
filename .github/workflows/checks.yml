@@ -19,6 +19,11 @@ jobs:
           grep -q 'Match predictor' "$RUNNER_TEMP/predictor.html"
           curl -fsS http://127.0.0.1:5050/season/2027 -o /dev/null
           curl -fsS http://127.0.0.1:5050/static/site.css -o /dev/null
+          curl -fsS http://127.0.0.1:5050/docs/assets/swagger-ui.css -o /dev/null
+          curl -fsS http://127.0.0.1:5050/docs/assets/swagger-ui-bundle.js -o /dev/null
+          google-chrome --headless --disable-gpu --virtual-time-budget=8000 --dump-dom http://127.0.0.1:5050/docs > "$RUNNER_TEMP/docs.html"
+          grep -q 'Compare two teams' "$RUNNER_TEMP/docs.html"
+          grep -q 'Read evaluation metrics' "$RUNNER_TEMP/docs.html"
           curl -fsS http://127.0.0.1:5050/predict \
             -H 'Content-Type: application/json' \
             -d '{"team_a":"Mumbai Indians","team_b":"Chennai Super Kings","toss":"b_field"}' \
@@ -44,6 +49,12 @@ jobs:
             python -m unittest discover -s tests -p "test_${suite}.py" -v
           done
       - run: node --test tests/fixture.test.cjs
+      - name: Validate OpenAPI and endpoint examples
+        run: |
+          python -m pip install openapi-spec-validator
+          mkdir -p data/processed
+          cp deploy/history.sqlite data/processed/ipl_matches.sqlite
+          python -m unittest discover -s tests -p test_api_docs.py -v
   tracking:
     runs-on: ubuntu-latest
     steps:

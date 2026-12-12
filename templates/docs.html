@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API reference · IPL Match Lab</title>
+<link rel="stylesheet" href="/docs/assets/swagger-ui.css">
+<style>
+body{margin:0;background:#f7f8fc;font:16px system-ui;color:#171a30}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#20194a;padding:18px 5%;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+nav img{vertical-align:middle;margin-right:9px}
+#swagger-ui{max-width:1140px;margin:0 auto;padding:12px}
+.swagger-ui .info{margin:24px 0}.swagger-ui .opblock{border-radius:12px}
+.swagger-ui .opblock .opblock-summary{padding:12px;flex-wrap:wrap}
+.swagger-ui .opblock .opblock-summary-path{word-break:break-word}
+</style>
+</head>
+<body>
+<nav><a href="/"><img src="/static/ball.svg" width="32" height="32" alt="">IPL Match Lab</a><a href="/openapi.json">OpenAPI JSON ↗</a></nav>
+<main id="swagger-ui">Loading API reference…</main>
+<script src="/docs/assets/swagger-ui-bundle.js"></script>
+<script>
+if (window.SwaggerUIBundle) {
+  SwaggerUIBundle({url:'/openapi.json',dom_id:'#swagger-ui',deepLinking:true,
+    validatorUrl:null,defaultModelsExpandDepth:-1,displayRequestDuration:true,
+    supportedSubmitMethods:['get','post']});
+} else {
+  document.querySelector('main').textContent='Interactive documentation unavailable. Open the JSON reference above.';
+}
+</script>
+</body>
+</html>

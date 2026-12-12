@@ -275,3 +275,12 @@ retraining review. These descriptive rules do not trigger automatic training.
 The season sync adds a 2027 comparison to new snapshots that have completed
 results. Only a server reading that ledger sees those updates. The free Render
 demo defaults to the checked-in reports. No visitor inputs are collected.
+
+### Interactive API reference
+
+Open /docs on the running Flask server. Expand an operation, choose **Try it out**,
+then **Execute** to inspect the real response. The OpenAPI 3.0.3 document is at
+/openapi.json. GET /metrics and GET /api/season/2027 read published data.
+POST /predict accepts two different current team names and optional home and
+toss fields. It does not write to the season ledger. Swagger UI assets are
+served locally. Reinstall requirements.txt when upgrading an existing checkout.

@@ -3,6 +3,13 @@ function syncFixture(doc) {
     const select = picker.querySelector('select'), img = picker.querySelector('img');
     img.src = select.selectedOptions[0].dataset.logo;
     img.alt = select.value + ' logo';
+    const stars = picker.querySelector('.title-stars');
+    if (stars) {
+      const count = Number(select.selectedOptions[0].dataset.titles);
+      stars.textContent = '★'.repeat(count);
+      stars.title = count + ' IPL titles through 2026';
+      stars.setAttribute('aria-label', stars.title);
+    }
     const portrait = picker.querySelector('.portrait');
     if (portrait) {
       const {photo, player} = select.selectedOptions[0].dataset;

@@ -248,7 +248,7 @@ For actual model versions, prepare the raw Cricsheet files as described above
 and run `.tracking/venv/Scripts/python track_models.py --refit`.
 This fits through 2025 and checks the 2026 results against the saved benchmark.
 Each successful refit adds a version under IPL-Logistic, IPL-Forest and IPL-XGBoost.
-These are historical estimators, separate from the web app. Use the native sklearn
+These are historical estimators, separate from the web app. Use the native sklearn or XGBoost
 loader with the original configuration and compare.predict on full feature rows
 to reproduce the two-orientation average. Raw predict_proba alone differs.
 Keep .tracking in place because artifact URIs use absolute paths. Keep the UI local.

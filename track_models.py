@@ -6,6 +6,7 @@ from pathlib import Path
 
 import mlflow
 import mlflow.sklearn
+import mlflow.xgboost
 from mlflow.models import infer_signature
 import numpy as np
 
@@ -51,12 +52,18 @@ def register(cfg, fitted, prefix):
     params = {k:v for k,v in model.get_params().items() if isinstance(v,(str,int,float,bool))}
     mlflow.log_dict({k:str(v) for k,v in params.items()}, "estimator.json")
     example = sample[:, SETS[group]]
-    info = mlflow.sklearn.log_model(
-        model, name="estimator", registered_model_name=f"{prefix}-{family}",
-        signature=infer_signature(example, model.predict_proba(example)),
-        pyfunc_predict_fn="predict_proba",
-        pip_requirements=(ROOT/"requirements-ml.txt").read_text().splitlines()[1:])
-    loaded = mlflow.sklearn.load_model(info.model_uri)
+    options = dict(name="estimator", registered_model_name=f"{prefix}-{family}",
+                   pip_requirements=(ROOT/"requirements-ml.txt").read_text().splitlines()[1:])
+    if family == "XGBoost":
+        info = mlflow.xgboost.log_model(model, model_format="ubj",
+            signature=infer_signature(example, model.predict(example)), **options)
+        loaded = mlflow.xgboost.load_model(info.model_uri)
+    else:
+        if family == "Forest":
+            options["skops_trusted_types"] = ["sklearn.tree._tree.Tree"]
+        info = mlflow.sklearn.log_model(model, pyfunc_predict_fn="predict_proba",
+            signature=infer_signature(example, model.predict_proba(example)), **options)
+        loaded = mlflow.sklearn.load_model(info.model_uri)
     np.testing.assert_allclose(predict(loaded,cfg,sample), predict(model,cfg,sample))
 
 

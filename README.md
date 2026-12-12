@@ -225,3 +225,31 @@ Train on 2008–2024, select the model using 2025 and reserve 2026 for final eva
 
 Run `python -m src.ipl_predictor.form`. Form is the win fraction over each team's five most recent decided matches in the current-team dataset. Missing history slots count as half a win. Results from the same day are withheld until all predictions for that date are made. A logistic regression learns one coefficient for the difference in form from training seasons. In validation the coefficient stays fixed while team histories update after each match day.
 
+
+## MLflow tracking
+
+Run from the repository root with Python 3.12 or 3.13 in a dedicated environment.
+The Render service does not require MLflow.
+
+```powershell
+python -m venv .tracking/venv
+.tracking/venv/Scripts/python -m pip install -r requirements-tracking.txt
+.tracking/venv/Scripts/python track_models.py
+.tracking/venv/Scripts/mlflow ui --backend-store-uri sqlite:///.tracking/mlflow.db --host 127.0.0.1 --port 5000
+```
+
+Open http://127.0.0.1:5000 and select **IPL historical evaluation**.
+Each invocation creates three runs. Compare train and test accuracy, accuracy gap,
+Brier score, log loss, precision, recall, AUC and yearly validation accuracy.
+The diagnostics.json artifact contains the confusion matrix, ROC points and permutation scores.
+The default command imports saved metrics only and requires no raw match files.
+
+For actual model versions, prepare the raw Cricsheet files as described above
+and run `.tracking/venv/Scripts/python track_models.py --refit`.
+This fits through 2025 and checks the 2026 results against the saved benchmark.
+Each successful refit adds a version under IPL-Logistic, IPL-Forest and IPL-XGBoost.
+These are historical estimators, separate from the web app. Use the native sklearn
+loader with the original configuration and compare.predict on full feature rows
+to reproduce the two-orientation average. Raw predict_proba alone differs.
+Keep .tracking in place because artifact URIs use absolute paths. Keep the UI local.
+CI runs use disposable storage and synthetic models for registry tests.

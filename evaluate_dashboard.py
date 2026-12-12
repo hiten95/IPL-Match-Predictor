@@ -5,7 +5,7 @@ from sklearn.metrics import confusion_matrix, roc_auc_score, roc_curve, precisio
 from src.ipl_predictor.compare import ROOT, SETS, NAMES, FAMILIES, train, predict, metrics, build, games
 
 
-def report():
+def report(fits=None):
     saved = json.loads((ROOT / "model_results.json").read_text())
     years, x, y = map(np.asarray, zip(*build(list(games()))[0]))
     a, b = years < 2026, years == 2026
@@ -14,6 +14,8 @@ def report():
         ref = saved["test"][name]
         cfg = ref["config"]
         model = train(cfg, x[a], y[a])
+        if fits is not None:
+            fits[name] = (model, x[b])
         p = predict(model, cfg, x[b])
         test = metrics(y[b], p)
         print(name, test, flush=True)

@@ -44,3 +44,15 @@ jobs:
             python -m unittest discover -s tests -p "test_${suite}.py" -v
           done
       - run: node --test tests/fixture.test.cjs
+  tracking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-tracking.txt
+      - name: Log all historical reports in an isolated store
+        run: python track_models.py
+      - name: Register and reload synthetic models
+        run: python -m unittest discover -s tests -p test_tracking.py -v

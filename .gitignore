@@ -4,3 +4,9 @@ __pycache__/
 data/raw/
 data/backups/
 data/processed/
+
+# Local MLflow backend and model artifacts
+mlflow.db*
+mlruns/
+mlartifacts/
+.tracking/

@@ -1,22 +1,5 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 season | IPL Match Lab</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#173733;font:16px/1.55 system-ui}
-main{max-width:980px;margin:auto;padding:24px 18px 56px}
-header,section{padding:clamp(16px,3vw,32px);border-radius:14px;margin-top:18px;background:white;border:1px solid #dce6e0}
-header{background:#113b37;color:white}header p{color:#d3eae4}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:.4em 0}
-h2,h3{margin:0 0 .5em}a{color:#086354}small{color:#506a65}header small{color:#a3e6ce;letter-spacing:.12em}
-.numbers,.clubs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.numbers div{border-top:1px solid #59817b;padding-top:8px}.numbers b{font-size:2rem;display:block}
-details{border-top:1px solid #dae6e1;padding:12px 0}summary{cursor:pointer;font-weight:650}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:9px;text-align:right;border-bottom:1px solid #dce6e0}th:first-child,td:first-child{text-align:left}
-.scroll{overflow-x:auto}li{margin-bottom:3px}.tag{color:#08715a;font-weight:600}
-</style></head><body><main>
-<a href="/">← Compare teams</a>
-{% set s=state.summary %}
-<header><small>IPL MATCH LAB &nbsp; / &nbsp; SEASON TRACKER</small><h1>IPL 2027</h1>
+{% extends 'base.html' %}{% block title %}Season tracker{% endblock %}{% block content %}<div class='season'>{% set s=state.summary %}
+<header><small>SEASON TRACKER</small><h1>IPL 2027</h1>
 <p>Only forecasts saved before play count here. Each entry keeps the original probabilities and recording time.</p>
 <div class="numbers"><div><b>{{ s.scheduled }}</b>Fixtures loaded</div><div><b>{{ s.covered }}</b>Fixtures with forecasts</div><div><b>{{ s.missed }}</b>Finished without a forecast</div></div></header>
 <section><h2>2027 results</h2>
@@ -39,13 +22,13 @@ th,td{padding:9px;text-align:right;border-bottom:1px solid #dce6e0}th:first-chil
 <div class="scroll"><table><tr><th>Model</th><th>{{ r.fixture.a }}</th><th>{{ r.fixture.b }}</th></tr>
 {% for name,p in r.probabilities.items() %}<tr><td>{{ name }}</td><td>{{ '%.1f%%'|format(100*p) }}</td><td>{{ '%.1f%%'|format(100*(1-p)) }}</td></tr>{% endfor %}</table></div></details>
 {% else %}<p>No forecasts have been locked yet. Trying combinations on the comparison page leaves this record unchanged.</p>{% endfor %}</section>
-<section><h2>Squads</h2><p class="tag">{{ state.squads.status }} · {{ state.squads.as_of }}</p>
+<section id="squads"><h2>Squads</h2><p class="tag">{{ state.squads.status }} · {{ state.squads.as_of }}</p>
 <p><a href="{{ state.squads.source }}">Squad announcement</a>. An asterisk means the player has no linked performance history in this dataset.</p>
-<div class="clubs">{% for team,players in state.squads.teams.items() %}<details><summary>{{ team }} ({{ players|length }})</summary>
+<div class="clubs">{% for team,players in state.squads.teams.items() %}<details><summary><img width="36" height="36" alt="" src="{{ logo(team) }}"> {{ team }} ({{ players|length }})</summary>
 <ul>{% for p in players %}<li>{{ p }}{% if p in state.get('missing',{}).get(team,[]) %} *{% endif %}</li>{% endfor %}</ul></details>{% endfor %}</div></section>
 <section><h2>Does recent data help?</h2><p>We tested six forecasts on 541 matches from 2019 through 2026. Each season used only earlier seasons for training. Equal weights gave lower Brier scores in five comparisons, so the 2027 models use equal weights.</p>
 <div class="scroll"><table><tr><th>Model</th><th>Equal weights</th><th>Recent seasons weighted more</th></tr>
 {% for name,r in training.comparison.equal.items() %}<tr><td>{{ name }}</td><td>{{ '%.5f'|format(r.brier) }}</td><td>{{ '%.5f'|format(training.comparison.recent[name].brier) }}</td></tr>{% endfor %}</table></div>
 <p>These are historical comparisons. The final models use {{ training.training_matches }} decided matches through {{ training.through }}.</p>
 <a href="/api/season/2027">View season data as JSON</a></section>
-</main></body></html>
+</div>{% endblock %}

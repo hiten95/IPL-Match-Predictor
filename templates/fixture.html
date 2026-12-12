@@ -1,97 +1,73 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IPL fixture predictor</title>
-<style>
-body{max-width:42rem;margin:8vh auto;padding:1.2rem;font:1.05rem/1.6 system-ui;color:#172f30;background:#f4f8f5}
-main{padding:2rem;background:white;border-top:5px solid #167058;border-radius:.6rem}label,select{display:block}
-select,button{padding:.65rem;margin:.25rem 0 1rem;font:inherit;max-width:100%}button{background:#12513f;color:white;border:0;border-radius:.3rem}small{color:#435750}
-.team-picker{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
-.team-picker img{width:72px;height:72px;object-fit:contain;background:#172942;padding:.4rem;border-radius:12px}
-.team-picker select{width:100%;margin-bottom:0}.team-picker label{min-width:0}
-.histories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
-.histories ul{list-style:none;padding:0}.histories li{padding:.45rem 0;border-bottom:1px solid #ddd}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.93rem}
-td,th{padding:.5rem .25rem;text-align:right;border-bottom:1px solid #dae4df;overflow-wrap:anywhere}
-th:first-child{text-align:left}.trial{background:#eef6f3;padding:1rem;border-radius:.6rem}
-.rule-score{display:flex;border-radius:.5rem;overflow:hidden;margin:1rem 0}
-.rule-score strong{text-align:center;color:white;background:#146653;padding:.65rem 0;font-size:1.4rem}
-.rule-score strong+strong{background:#274764}
-@media(max-width:480px){body{margin:0;padding:.4rem}main{padding:1rem}}
-</style><main><small>IPL MATCH LAB</small><h1>Predict a fixture</h1>
-<p><a href="/season/2027">2027 squads, confirmed lineups and prediction record →</a></p>
-<p>Trained on 2008–2026. Team results through {{ model.cutoff }}. This comparison is for practice. Only scheduled fixtures enter the season record.</p>
-{% if state.pending_cards %}<p class="trial">Ball-by-ball updates are pending for {{ state.pending_cards|length }} matches. Win records include those results.</p>{% endif %}
-{% set logos = {'Chennai Super Kings':'1622','Delhi Capitals':'1396','Gujarat Titans':'2879','Kolkata Knight Riders':'1873','Lucknow Super Giants':'2880','Mumbai Indians':'1854','Punjab Kings':'2040','Rajasthan Royals':'1558','Royal Challengers Bengaluru':'2138','Sunrisers Hyderabad':'1153'} %}
-<form method="post">{% for key,label,current in [('a','First team',a),('b','Second team',b)] %}
-{% set chosen = current if current in logos else teams[0] %}
-<div class="team-picker"><img alt="{{ chosen }} logo" src="{{ url_for('static',filename='logos/' ~ logos[chosen] ~ '.svg') }}">
-<label>{{ label }}<select name="{{ key }}">{% for t in teams %}<option data-logo="{{ url_for('static',filename='logos/' ~ logos[t] ~ '.svg') }}" {% if t == chosen %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label></div>{% endfor %}
-{% if experiment %}
-<label>Ground for the all-features comparison<select name="home" id="home">
-{% for value,label in [('neutral','Neutral or unknown'),('a','First team’s primary ground'),('b','Second team’s primary ground')] %}
-<option value="{{ value }}" {% if home == value %}selected{% endif %}>{{ label }}</option>
-{% endfor %}</select></label>{% endif %}
-<label>Toss result (optional)<select id="toss" name="toss">
-{% for value,label in [('unknown','Before the toss'),('a_bat','First team won and chose to bat'),('a_field','First team won and chose to field'),('b_bat','Second team won and chose to bat'),('b_field','Second team won and chose to field')] %}
-<option value="{{ value }}" {% if toss == value %}selected{% endif %}>{{ label }}</option>
-{% endfor %}</select></label>
-<button>Estimate win chances</button></form>
-<p id="fixture-notice" role="status" aria-live="polite"></p>
-<script defer src="{{ url_for('static',filename='fixture.js') }}"></script>
-{% if error %}<p role="alert">{{ error }}</p>{% endif %}
-{% if p is not none %}<section id="forecast" data-a="{{ a }}" data-b="{{ b }}" data-home="{{ home }}" data-toss="{{ toss }}"><h2>Estimated win chances</h2>
-<h3>Recent form, head-to-head and Elo</h3>
-<p>Both teams start at 50%. Recent form and head-to-head each shift 5 percentage points to the leader. The higher Elo rating shifts another 10 points. Tied comparisons change nothing.</p>
-<table><thead><tr><th>Five-match rule</th><th>{{ a }}</th><th>{{ b }}</th></tr></thead>
-<tbody>
-{% for label,record in [('Recent wins',rule.form),('Head-to-head wins',rule.head_to_head)] %}
-<tr><th>{{ label }}</th>
-{% for t in (a,b) %}<td>{{ record.wins[t] }} of {{ record.played[t] }}<br>
-<small>{{ '%+d'|format(record.points[t]) if record.points[t] else '0' }} pts</small></td>{% endfor %}
-</tr>{% endfor %}
-<tr><th>Elo rating</th>{% for t in (a,b) %}<td>{{ '%.2f'|format(rule.elo.ratings[t]) }}<br>
-<small>{{ '%+d'|format(rule.elo.points[t]) if rule.elo.points[t] else '0' }} pts</small></td>{% endfor %}</tr>
-<tr><th>Rule estimate</th>{% for t in (a,b) %}<td><strong>{{ '%.0f%%'|format(100*rule.probabilities[t]) }}</strong></td>{% endfor %}</tr>
-</tbody></table>
-<div class="rule-score" aria-hidden="true">{% for t in (a,b) %}<strong style="width:{{ 100*rule.probabilities[t] }}%">{{ '%.0f%%'|format(100*rule.probabilities[t]) }}</strong>{% endfor %}</div>
-<small>Win counts use up to five decided matches. Elo tracks opponent strength across seasons. The bonuses are fixed assumptions. The models below calculate their estimates separately.</small>
-{% if post %}
-<h3>Form model with the toss</h3>
-<p>{{ post.winner }} won the toss and chose to {{ post.decision }}.</p>
-<table><thead><tr><th>Team</th><th>Before toss</th><th>After toss</th></tr></thead><tbody>
-{% for t,v in [(a,p),(b,1-p)] %}<tr><th>{{ t }}</th><td>{{ '%.1f%%'|format(100*v) }}</td><td><strong>{{ '%.1f%%'|format(100*post.probabilities[t]) }}</strong></td></tr>{% endfor %}
-</tbody></table>
-<p class="trial">The post-toss estimate is experimental. Accuracy rose from {{ '%.2f%%'|format(100*report.validation.before.accuracy) }} to {{ '%.2f%%'|format(100*report.validation.after.accuracy) }} across 2019–2025. It reached {{ '%.2f%%'|format(100*report.seasons['2026'].after.accuracy) }} in 2026. An exact tie earns half credit.</p>
-<small>Only the after-toss column uses the toss result. All other forecasts are pre-toss.</small>
-{% else %}
-<h3>Last five matches · default forecast</h3>
-{% for t,v in [(a,p),(b,1-p)] %}<div>{{ t }} <strong>{{ '%.1f%%'|format(100*v) }}</strong></div>{% endfor %}
-{% endif %}
-{% if extra %}
-{% set labels = {'Logistic':'Logistic regression','Forest':'Random forest','XGBoost':'XGBoost'} %}
-<h3>Experimental forecasts</h3>
-<table><thead><tr><th>Model</th><th>{{ a }}</th><th>{{ b }}</th></tr></thead><tbody>
-{% for name in ['Logistic','Forest','XGBoost','All features'] %}
-<tr><th>{{ labels.get(name,name) }}</th>{% for t in (a,b) %}<td>{{ '%.1f%%'|format(100*extra.forecasts[name][t]) }}</td>{% endfor %}</tr>
-{% endfor %}</tbody></table>
-{% if experiment.configs.Logistic[2] == experiment.configs.Forest[2] == experiment.configs.XGBoost[2] == 'team' %}
-<p>The first three rows use batting and bowling records. Changing the ground affects only the final model.</p>{% endif %}
-<p>The all-features row uses {{ labels[experiment.configs['All features'][0]] }} with all 11 inputs, including the selected ground.</p>
-<p class="trial">{{ labels[extra.model] }} led the historical comparison through 2025. In 2026 it scored {{ '%.1f%%'|format(100*extra.test.accuracy) }} across {{ extra.test.matches }} matches. Its Brier score was {{ '%.5f'|format(extra.test.brier) }}. An even split scores 0.25000. Lower is better.</p>
-<h3>Team comparison</h3>
-<table><thead><tr><th>Record</th><th>{{ a }}</th><th>{{ b }}</th></tr></thead><tbody>
-<tr><th>Head-to-head wins across all seasons</th>{% for t in (a,b) %}<td>{{ extra.wins[t] }}</td>{% endfor %}</tr>
-{% for key,label,fmt in [('form10','Wins in last 10','%.0f'),('bat_rate','Runs per over','%.2f'),('wickets_lost','Wickets lost per 20 overs','%.2f'),('economy','Bowling economy','%.2f'),('wickets_taken','Wickets per 20 overs','%.2f'),('player_bat','Squad strike rate','%.1f'),('player_bowl','Squad bowling score','%.2f'),('elo','Elo rating','%.0f')] %}
-<tr><th>{{ label }}</th>{% for t in (a,b) %}<td>{{ fmt|format(extra.stats[t][key]*(10 if key=='form10' else 1)) }}</td>{% endfor %}</tr>
-{% endfor %}</tbody></table>
-<small>Team rates use ten matches. Squad estimates use {% if state.snapshot %}the published 2027 roster{% else %}the previous lineup{% endif %} and up to 20 recorded appearances per player. Rates include smoothing. Confirmed lineups have their own forecast in the season record.</small>
-{% endif %}
-{% set q = model.strength_prediction(a,b) %}
-<h3>Last 20 matches · experimental</h3>
-<p>{{ a }} <strong>{{ '%.1f%%'|format(100*q) }}</strong><br>{{ b }} <strong>{{ '%.1f%%'|format(100*(1-q)) }}</strong></p>
-<small>This estimate compares win–loss records, with each record pulled toward even odds. It does not account for opponent strength or lineup changes. 2026 Brier score {{ '%.5f'|format(model.strength_scores.test) }}.</small>
-<h2>Last five results</h2><small>Completed matches in this dataset, newest first.</small>
-<div class="histories">{% for team in (a,b) %}<section><h3>{{ team }}</h3><ul>
-{% for date,opponent,result in model.recent[team] %}<li><strong>{{ result }}</strong> vs {{ opponent }}<br><small>{{ date }}</small></li>{% endfor %}
-</ul></section>{% endfor %}</div></section>{% endif %}
-<small>2026 test Brier score {{ '%.5f'|format(model.brier) }} · 50/50 benchmark 0.25000 · Lower is better.</small></main></html>
+{% extends 'base.html' %}
+{% block title %}Match predictor{% endblock %}
+{% block content %}
+{% set a=a if a in teams else teams[0] %}
+{% set b=b if b in teams else teams[1] %}
+{% set labels={'Logistic':'Logistic regression','Forest':'Random forest','XGBoost':'XGBoost'} %}
+{% macro picker(key,t) %}
+<div class="team-picker">
+<img src="{{ logo(t) }}" alt="{{ t }} logo">
+<label><span>{{ t }}</span>{{ icon('down') }}
+<select name="{{ key }}" aria-label="{{ 'First' if key=='a' else 'Second' }} team">
+{% for team in teams %}<option data-logo="{{ logo(team) }}" data-code="{{ clubs[team][1] }}" {% if t==team %}selected{% endif %}>{{ team }}</option>{% endfor %}
+</select></label>
+<div class="formdots" aria-label="Last five matches, newest first">{% for date,opp,result in model.recent[t] %}<b class="{{ result }}" title="{{ result }} vs {{ opp }} · {{ date }}">{{ result[0] }}</b>{% endfor %}</div>
+</div>
+{% endmacro %}
+<div class="heading"><div><h1>Match predictor</h1><p>Choose two IPL teams to compare their form and win chances.</p></div>
+<span class="date">{{ icon('db') }} Data through {{ model.cutoff|match_date }}</span></div>
+{% if state.pending_cards %}<p>Results include {{ state.pending_cards|length }} matches awaiting detailed scorecards.</p>{% endif %}
+<div style="--a:{{ clubs[a][2] }};--b:{{ clubs[b][2] }}">
+<form method="post" class="fixture card">
+<div class="stadium">
+{{ picker('a',a) }}
+<div class="middle">
+{% if rule %}<div id="forecast" data-a="{{ a }}" data-b="{{ b }}" data-home="{{ home }}" data-toss="{{ toss }}" aria-label="Estimated win chances">
+<div class="eyebrow">Win probability</div>
+<div class="score"><strong>{{ (100*rule.probabilities[a])|round|int }}%</strong><span>VS</span><strong>{{ (100*rule.probabilities[b])|round|int }}%</strong></div>
+<div class="bar"><i style="width:{{ 100*rule.probabilities[a] }}%"></i></div>
+<button type="button" class="method" data-help>Five-match rule {{ icon('info') }}</button>
+</div>{% endif %}
+<div id="fixture-notice" role="status">{{ error or '' }}</div>
+</div>
+{{ picker('b',b) }}
+</div>
+<div class="controls">
+{% if experiment %}<label>Home ground<span class="field">{{ icon('pin') }}<select name="home" id="home">
+<option value="neutral">Neutral or unknown</option>
+{% for key,t in [('a',a),('b',b)] %}<option value="{{ key }}" data-side="{{ key }}" data-tail=" home ground" {% if home==key %}selected{% endif %}>{{ clubs[t][1] }} home ground</option>{% endfor %}
+</select>{{ icon('down') }}</span></label>{% endif %}
+<label>Toss result<span class="field">{{ icon('coin') }}<select name="toss" id="toss"><option value="unknown">Before the toss</option>
+{% for key,t in [('a',a),('b',b)] %}{% for action in ['bat','field'] %}<option value="{{ key }}_{{ action }}" data-side="{{ key }}" data-tail=" chose to {{ action }}" {% if toss==key~'_'~action %}selected{% endif %}>{{ clubs[t][1] }} chose to {{ action }}</option>{% endfor %}{% endfor %}
+</select>{{ icon('down') }}</span></label>
+<button class="primary">Update prediction {{ icon('arrow') }}</button>
+</div></form>
+{% if rule %}
+<div id="analysis">
+{% if post %}<section class="card"><h2>{{ icon('coin') }}After toss</h2><p>{{ post.winner }} won the toss and chose to {{ post.decision }}.</p>
+<table><tr><th>Form model</th><th>Before toss</th><th>After toss</th></tr>
+{% for t,v in [(a,p),(b,1-p)] %}<tr><th>{{ t }}</th><td>{{ '%.1f%%'|format(100*v) }}</td><td>{{ '%.1f%%'|format(100*post.probabilities[t]) }}</td></tr>{% endfor %}</table>
+<small>Only this comparison uses the toss. Historical accuracy went from {{ '%.2f%%'|format(100*report.validation.before.accuracy) }} to {{ '%.2f%%'|format(100*report.validation.after.accuracy) }} in 2019–2025. After-toss accuracy was {{ '%.2f%%'|format(100*report.seasons['2026'].after.accuracy) }} in 2026. Ties earn half credit.</small></section>{% endif %}
+<div class="grid">
+<section class="card"><h2>{{ icon('layers') }}Prediction breakdown</h2>
+<p>Each team starts at 50%. These factors shift the balance.</p>
+<table class="factors"><thead><tr><th>Factor</th>{% for t in (a,b) %}<th><i class="dot d{{ loop.index }}"></i>{{ clubs[t][1] }}</th>{% endfor %}</tr></thead>
+<tbody>{% for label,r in [('Recent form',rule.form),('Head-to-head wins',rule.head_to_head),('Elo rating',rule.elo)] %}
+<tr><th>{{ label }}<small>{{ ['Last 5 matches','Last 5 meetings','Opponent-adjusted strength'][loop.index0] }}</small></th>
+{% for t in (a,b) %}<td>{{ '%.2f'|format(r.ratings[t]) if r.ratings is defined else r.wins[t] ~ ' / ' ~ r.played[t] }}
+<small>{% if r.points[t] %}<span class="{{ 'gain' if r.points[t]>0 else 'loss' }}">{{ '%+d'|format(r.points[t]) }} pts</span>{% else %}No change{% endif %}</small></td>{% endfor %}</tr>{% endfor %}</tbody></table>
+</section>
+<section class="card"><h2>{{ icon('chart') }}Model comparison</h2>
+<p>Independent estimates from the trained models.</p>
+<div class="legend"><span><i class="dot d1"></i>{{ clubs[a][1] }}</span><span><i class="dot d2"></i>{{ clubs[b][1] }}</span></div>
+{% set q=model.strength_prediction(a,b) %}
+{% macro meter(name,v) %}<div class="meter"><div><b>{{ '%.1f%%'|format(100*v) }}</b>{{ name }}<b>{{ '%.1f%%'|format(100*(1-v)) }}</b></div><div class="bar"><i style="width:{{ 100*v }}%"></i></div></div>{% endmacro %}
+{% if extra %}{% for name in ['Logistic','Forest','XGBoost','All features'] %}{{ meter(labels.get(name,name),extra.forecasts[name][a]) }}{% endfor %}{% endif %}
+<details {% if not extra %}open{% endif %}><summary>Form models and test scores</summary>
+{{ meter('Last 5 matches',p) }}{{ meter('Last 20 matches',q) }}
+<p>In 2026 the last-five model scored {{ '%.5f'|format(model.brier) }} on Brier and the last-20 estimate scored {{ '%.5f'|format(model.strength_scores.test) }}. Lower is better. An even split scores 0.25000.</p>
+{% if extra %}<h3>Experimental forecasts</h3><p>Only the all-features model ({{ labels[experiment.configs['All features'][0]] }}) uses the ground. {{ labels[extra.model] }} led through 2025 and reached {{ '%.1f%%'|format(100*extra.test.accuracy) }} accuracy over {{ extra.test.matches }} matches in 2026, with a Brier score of {{ '%.5f'|format(extra.test.brier) }}.</p>{% endif %}
+</details></section></div>
+{% include 'history.html' %}
+</div>{% endif %}</div>
+{% endblock %}

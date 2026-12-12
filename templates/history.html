@@ -1,0 +1,11 @@
+{% if extra %}<section class="card"><h2>{{ icon('users') }}Team comparison</h2>
+<table><thead><tr><th>Record</th><th>{{ a }}</th><th>{{ b }}</th></tr></thead><tbody>
+<tr><th>Head-to-head wins across all seasons</th>{% for t in (a,b) %}<td>{{ extra.wins[t] }}</td>{% endfor %}</tr>
+{% for key,label,fmt in [('form10','Wins in last 10','%.0f'),('bat_rate','Runs per over','%.2f'),('wickets_lost','Wickets lost per 20 overs','%.2f'),('economy','Bowling economy','%.2f'),('wickets_taken','Wickets per 20 overs','%.2f'),('player_bat','Squad strike rate','%.1f'),('player_bowl','Squad bowling score','%.2f'),('elo','Elo rating','%.0f')] %}
+<tr><th>{{ label }}</th>{% for t in (a,b) %}<td>{{ fmt|format(extra.stats[t][key]*(10 if key=='form10' else 1)) }}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table>
+<small>Team rates use ten matches. Squad estimates use {% if state.snapshot %}the published 2027 roster{% else %}the previous lineup{% endif %} and up to 20 recorded appearances per player. Rates include smoothing. Confirmed lineups have their own forecast in the season record.</small>
+</section>{% endif %}
+<section class="card"><h2>{{ icon('clock') }}Last five results</h2><p>Newest first</p><div class="grid">
+{% for team in (a,b) %}<div><h3>{{ team }}</h3>
+{% for date,opponent,result in model.recent[team] %}<div class="match"><b class="{{ result }}">{{ result[0] }}</b>{{ opponent }}<small>{{ date }}</small></div>{% endfor %}</div>{% endfor %}</div></section>

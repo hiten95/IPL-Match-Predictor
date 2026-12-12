@@ -1,3 +1,4 @@
+from datetime import date
 from functools import lru_cache
 import json
 from flask import Flask, render_template, request
@@ -10,6 +11,20 @@ from src.ipl_predictor.toss import load as load_toss
 
 def create_app():
     app = Flask(__name__)
+    app.jinja_env.globals["clubs"] = {
+        # Logo ID, scoreboard abbreviation, chart colour
+        "Chennai Super Kings": ("1622", "CSK", "#ffcc35"),
+        "Delhi Capitals": ("1396", "DC", "#3461db"),
+        "Gujarat Titans": ("2879", "GT", "#568eac"),
+        "Kolkata Knight Riders": ("1873", "KKR", "#9664dc"),
+        "Lucknow Super Giants": ("2880", "LSG", "#36c6d7"),
+        "Mumbai Indians": ("1854", "MI", "#338bff"),
+        "Punjab Kings": ("2040", "PBKS", "#ed474d"),
+        "Rajasthan Royals": ("1558", "RR", "#f166b4"),
+        "Royal Challengers Bengaluru": ("2138", "RCB", "#c32f47"),
+        "Sunrisers Hyderabad": ("1153", "SRH", "#ff842f"),
+    }
+    app.jinja_env.filters["match_date"] = lambda value: date.fromisoformat(str(value)).strftime("%d %b %Y").lstrip("0")
     teams = sorted(season.TEAMS_2027)
     toss_model, toss_report = load_toss()
     training = json.loads(season.read(ROOT / "recency_results.json"))
@@ -68,19 +83,20 @@ def create_app():
     @app.route("/", methods=["GET", "POST"])
     def index():
         model,experiment,state = live()
-        a = request.form.get("a", teams[0])
-        b = request.form.get("b", teams[1])
+        a = request.form.get("a", "Mumbai Indians")
+        b = request.form.get("b", "Chennai Super Kings")
         home = request.form.get("home", "neutral")
         toss = request.form.get("toss", "unknown")
         p = error = extra = post = None
-        if request.method == "POST":
-            try:
-                p = model.predict(a, b)
-                extra = compare(experiment, a, b, home)
-                post = toss_model.forecast(a, b, model.form, toss)
-            except ValueError as exc:
-                p = None
-                error = str(exc)
+        try:
+            if a not in teams or b not in teams:
+                raise ValueError("Choose two teams from the 2027 season.")
+            p = model.predict(a, b)
+            extra = compare(experiment, a, b, home)
+            post = toss_model.forecast(a, b, model.form, toss)
+        except ValueError as exc:
+            p = None
+            error = str(exc)
         return render_template("fixture.html", **dict(teams=teams, a=a, b=b, model=model,
                                                      p=p, error=error, extra=extra, home=home,
                                                      rule=model.rule.forecast(a,b) if p is not None else None,

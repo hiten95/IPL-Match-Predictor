@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    image: ipl-match-predictor:local
+    ports:
+      - "127.0.0.1:${IPL_PORT:-5050}:5050"
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+  dataset:
+    profiles: [tools]
+    build: .
+    image: ipl-match-predictor:local
+    command: ["python", "build_dataset.py"]
+    user: "${IPL_UID:-10001}:${IPL_GID:-10001}"
+    volumes:
+      - ./data/raw/ipl_json:/app/data/raw/ipl_json:ro
+      - ./data/processed:/app/data/processed
+    healthcheck:
+      disable: true

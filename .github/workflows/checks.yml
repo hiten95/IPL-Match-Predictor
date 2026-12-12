@@ -3,6 +3,30 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and exercise the container with temporary match data
+        run: |
+          docker compose --profile tools config --quiet
+          docker compose build web
+          python3 tests/docker_sample.py
+          mkdir -p data/processed
+          IPL_UID=$(id -u) IPL_GID=$(id -g) docker compose run --rm dataset
+          docker compose up --wait --wait-timeout 90
+          curl -fsS http://127.0.0.1:5050/ -o "$RUNNER_TEMP/predictor.html"
+          grep -q 'Match predictor' "$RUNNER_TEMP/predictor.html"
+          curl -fsS http://127.0.0.1:5050/season/2027 -o /dev/null
+          curl -fsS http://127.0.0.1:5050/static/site.css -o /dev/null
+          curl -fsS http://127.0.0.1:5050/predict \
+            -H 'Content-Type: application/json' \
+            -d '{"team_a":"Mumbai Indians","team_b":"Chennai Super Kings","toss":"b_field"}' \
+            | python3 -c 'import json,sys; p=json.load(sys.stdin); assert p["post_toss"]["decision"]=="field" and abs(sum(p["probabilities"].values())-1)<1e-9'
+      - if: always()
+        run: |
+          docker compose logs web
+          docker compose down
   check:
     runs-on: ubuntu-latest
     steps:

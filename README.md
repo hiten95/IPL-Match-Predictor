@@ -1,5 +1,84 @@
 # IPL Match Predictor
 
+## Host on AWS EC2
+
+The [CloudFormation template](deploy/ec2.json) creates a dedicated Ubuntu 24.04
+`t3.micro` with a 12 GiB encrypted root disk and a public IPv4 address. This can
+incur charges. Have the AWS account owner review regional pricing, credits and
+the stack before creation. The default deployment is private over SSH.
+
+1. In the Mumbai region, create or select an EC2 key pair. Keep the private key
+   on your computer. Choose a VPC and a public subnet in that VPC.
+2. In CloudFormation, create a stack named `ipl-predictor` by uploading
+   `deploy/ec2.json`. Enter the key pair, VPC, subnet and your public IPv4
+   address followed by `/32`. Review costs before submitting.
+3. After creation, copy PublicIP from Outputs. Verify the initial SSH host key
+   against the instance system log. From the project folder run the following,
+   substituting the actual address and local key filename.
+
+```powershell
+.\.venv\Scripts\python deploy/ec2.py PUBLIC_IP "$HOME\Downloads\ipl.pem"
+```
+
+The script uploads the app and consistent database copies, starts Docker Compose,
+checks the API and opens an SSH tunnel. Visit <http://127.0.0.1:5055/> while it
+runs. Closing the tunnel leaves the server running. Reconnect without redeploying
+with `ssh -i PATH_TO_KEY -N -L 127.0.0.1:5055:127.0.0.1:5050 ubuntu@PUBLIC_IP`.
+Keep port 5050 closed to the internet. Public browser access requires a separate
+HTTPS endpoint and a decision about who should have access.
+
+Keep the local databases authoritative. Re-run the script after syncing results.
+Each deployment creates a new snapshot under `~/ipl/releases` on EC2. Monitor disk
+usage and retain backups off-instance. Stopping can change the public IP and
+storage can still incur charges. Deleting the stack terminates the instance and
+deletes its root disk, including the remote copies.
+
+## Run with Docker
+
+Start Docker Desktop in Linux container mode, or use Docker Engine with Compose.
+Run the commands below from the project folder.
+
+If you already have `data/processed/ipl_matches.sqlite`, start the website directly.
+
+```sh
+docker compose up --build --wait
+```
+
+Open [Match predictor](http://127.0.0.1:5050/) or [Season tracker](http://127.0.0.1:5050/season/2027).
+The server listens locally. If port 5050 is busy, set `$env:IPL_PORT = "5053"` in
+PowerShell before starting and open port 5053 instead.
+
+```sh
+docker compose ps
+docker compose logs web
+docker compose down
+```
+
+### First run from a fresh checkout
+
+Git excludes the databases. Extract the [Cricsheet IPL JSON](https://cricsheet.org/downloads/)
+for 2008–2026 into `data/raw/ipl_json/`. Keep 2027 updates in the season ledger.
+Build the historical database once with the following commands. Running the dataset
+command again replaces the historical match rows.
+
+```sh
+docker compose build web
+docker compose run --rm dataset
+docker compose up --wait
+```
+
+On Linux, first run `mkdir -p data/processed` and
+`export IPL_UID=$(id -u) IPL_GID=$(id -g)` so the dataset job can write as your user.
+Ensure the web container (UID 10001) can read the resulting database.
+
+The web image runs Waitress as a non-root user. It mounts `data/processed/`
+read-only, so both SQLite files survive container removal. The optional
+`season2027.sqlite` supplies published updates. Without it the tracker shows
+the bundled squads and an empty record. Continue running [season sync](season2027/OPERATIONS.md)
+and training on the host. Rebuild after changing code, bundled JSON or templates.
+Restart with `docker compose restart web` after replacing the historical database.
+The health check requests `/metrics` to verify that the application can read its data.
+
 ## 2027 season tracker
 
 Open `/season/2027` for squads, confirmed XIs, timestamped predictions and prospective results. See [season operations](season2027/OPERATIONS.md) for inputs, deadlines and backups. The public JSON view is `/api/season/2027`.

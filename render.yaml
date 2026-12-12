@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ipl-match-predictor-hiten95
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt waitress==3.0.2 && mkdir -p data/processed && cp deploy/history.sqlite data/processed/ipl_matches.sqlite
+    startCommand: waitress-serve --listen=0.0.0.0:$PORT --call app:create_app
+    healthCheckPath: /metrics

@@ -1,0 +1,35 @@
+<script>
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const key = 'ipl-theme';
+  const read = () => {
+    try { return localStorage.getItem(key); } catch { return null; }
+  };
+  let preference = read();
+  function apply() {
+    if (!['light','dark'].includes(preference)) preference = 'system';
+    root.dataset.theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
+    const menu = document.getElementById('theme-choice');
+    if (menu) menu.value = preference;
+  }
+  apply();
+  system.addEventListener('change', apply);
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === null) { preference = read(); apply(); }
+  });
+  window.addEventListener('pageshow', e => {
+    if (e.persisted) { preference = read() || preference; apply(); }
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    apply();
+    document.getElementById('theme-choice').addEventListener('change', e => {
+      preference = e.target.value;
+      try { localStorage.setItem(key, preference); } catch {}
+      apply();
+    });
+    root.classList.add('theme-ready');
+  });
+})();
+</script>
+<link rel="stylesheet" href="/static/theme.css">

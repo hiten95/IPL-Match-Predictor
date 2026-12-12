@@ -29,6 +29,7 @@
   <link rel="icon" href="{{ url_for('static',filename='ball.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='site.css') }}">
   <script defer src="{{ url_for('static',filename='fixture.js') }}"></script>
+{% include 'theme_head.html' %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
     <a href="/evaluation" {% if request.endpoint in ('evaluation','monitoring') %}aria-current="page"{% endif %}>{{ icon('chart') }}Evaluation</a>
     <a href="/season/2027#squads">{{ icon('users') }}Squads</a>
   </nav>
-  <button type="button" class="help" data-help>{{ icon('help') }}How it works</button>
+  <div class="tools">{% include 'theme_choice.html' %}<button type="button" aria-label="How it works" class="help" data-help>{{ icon('help') }}<span>How it works</span></button></div>
 </div></header>
 <main id="main" class="wrap">{% block content %}{% endblock %}</main>
 <footer class="wrap">IPL Match Lab <a href="/monitoring">Data monitoring</a> <a href="/docs">API docs</a><span>Independent cricket analytics · For educational use</span></footer>

@@ -1,12 +1,10 @@
 """Publish verified season updates and lock eligible forecasts using the system clock."""
 from collections import Counter
-from contextlib import closing
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
-import sqlite3
 
-from . import cricket, experiment, predict, season, toss
+from . import ledger, cricket, experiment, predict, season, toss
 from .dataset import ROOT, ALIASES, VENUE_ALIASES
 
 
@@ -111,7 +109,7 @@ def prepare(squads,fixtures,ids):
     return updates,snapshot,missing,forecast
 
 
-def sync(path=season.LEDGER):
+def sync(path=season.LEDGER, *, postgres_url=None):
     squads,fixtures,ids = season.inputs()
     season.validate(squads,fixtures,ids,now())
     fixtures.sort(key=lambda f:season.instant(f["start"]))
@@ -122,8 +120,8 @@ def sync(path=season.LEDGER):
     for name in ("model_results.json","recency_results.json","model_snapshot.json"):
         fingerprint.update((ROOT/name).read_bytes())
     signature = fingerprint.hexdigest()
-    with closing(season.connect(path)) as db:
-        previous = season.published(path)
+    with ledger.writer(path, postgres_url) as db:
+        previous = season.read_state(db)
         recorded = {(r["id"],r["phase"]) for r in season.entries(db)}
         due = [(f,phase) for f in fixtures if (phase:=season.phase_due(f,now()))
                and (f["id"],phase) not in recorded]
@@ -137,26 +135,17 @@ def sync(path=season.LEDGER):
             if old.get("result") and old["result"]!=f.get("result"):
                 raise ValueError("Published result changed. Reconcile the source before proceeding.")
         updates,snapshot,missing,forecast = prepare(squads,fixtures,ids)
-        with db:
-            db.execute("BEGIN IMMEDIATE")
-            for f,phase in due:
-                probs,context = forecast(f)
-                context["input_digest"] = signature
-                season.lock(db,f,phase,probs,context,now())
-            records = season.entries(db)
-            summary = season.scoreboard(fixtures,records)
-            state = dict(signature=signature,updated=now().isoformat(),squads=squads,
-                         fixtures=fixtures,records=records,summary=summary,updates=updates,
-                         snapshot=snapshot,missing=missing,
-                         pending_cards=[f["id"] for f in completed(fixtures) if not f.get("cricsheet_id")])
-            db.execute("INSERT OR REPLACE INTO published VALUES (1,?)",
-                       (json.dumps(state,allow_nan=False),))
-        # Keep a recoverable copy outside the generated dataset directory.
-        backup_dir = path.parent.parent / "backups" if path == season.LEDGER else path.parent
-        backup_dir.mkdir(parents=True, exist_ok=True)
-        target = backup_dir / "season2027-latest.sqlite"
-        with closing(sqlite3.connect(target)) as backup:
-            db.backup(backup)
+        for f,phase in due:
+            probs,context = forecast(f)
+            context["input_digest"] = signature
+            season.lock(db,f,phase,probs,context,now())
+        records = season.entries(db)
+        summary = season.scoreboard(fixtures,records)
+        state = dict(signature=signature,updated=now().isoformat(),squads=squads,
+                     fixtures=fixtures,records=records,summary=summary,updates=updates,
+                     snapshot=snapshot,missing=missing,
+                     pending_cards=[f["id"] for f in completed(fixtures) if not f.get("cricsheet_id")])
+        ledger.publish(db, json.dumps(state,allow_nan=False))
         return summary
 
 

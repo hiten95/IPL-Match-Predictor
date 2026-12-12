@@ -115,7 +115,8 @@ def lock(db,f,phase,probabilities,context,now):
     if not probabilities or any(not math.isfinite(p) or not 0<=p<=1 for p in probabilities.values()):
         raise ValueError("Invalid probability")
     data = dict(fixture=f, probabilities=probabilities, context=context)
-    cursor = db.execute("INSERT OR IGNORE INTO forecasts VALUES (?,?,?,?)",
+    markers = "?,?,?,?" if isinstance(db, sqlite3.Connection) else "%s,%s,%s,%s"
+    cursor = db.execute(f"INSERT INTO forecasts VALUES ({markers}) ON CONFLICT(fixture,phase) DO NOTHING",
                         (f["id"],phase,now.isoformat(),json.dumps(data,allow_nan=False)))
     return cursor.rowcount == 1
 
@@ -155,12 +156,22 @@ def scoreboard(fixtures,records):
                         for (phase,name),pairs in sorted(totals.items())])
 
 
-def published(path=LEDGER):
+def published(path=LEDGER, *, postgres_url=None):
+    if postgres_url:
+        import psycopg
+        with psycopg.connect(postgres_url, connect_timeout=5) as db:
+            return read_state(db)
     if path.exists():
         with closing(sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)) as db:
-            row = db.execute("SELECT data FROM published WHERE id=1").fetchone()
-            if row:
-                return json.loads(row[0])
+            return read_state(db)
+    return read_state(None)
+
+
+def read_state(db):
+    if db is not None:
+        row = db.execute("SELECT data FROM published WHERE id=1").fetchone()
+        if row:
+            return json.loads(row[0])
     squads,_,_ = inputs()
     return dict(squads=squads,fixtures=[],records=[],summary=scoreboard([],[]),
                 updates=[],snapshot=None,pending_cards=[],updated=None)

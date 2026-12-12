@@ -253,3 +253,12 @@ loader with the original configuration and compare.predict on full feature rows
 to reproduce the two-orientation average. Raw predict_proba alone differs.
 Keep .tracking in place because artifact URIs use absolute paths. Keep the UI local.
 CI runs use disposable storage and synthetic models for registry tests.
+
+### PostgreSQL compatibility checks
+
+The hosted app still reads SQLite. GitHub Actions creates a temporary PostgreSQL 16
+database named ipl_ci for each run. The postgres job uses synthetic fixtures to
+exercise sync2027.sync and season.published with an explicit postgres_url.
+It checks transaction rollback, duplicate prevention, immutable records and
+reads after reconnecting. The database is discarded after the job. No Render
+credentials, remote database or migration of live data are needed.

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Model evaluation{% endblock %}
+{% block content %}
+{% set labels={'Logistic':'Logistic regression','Forest':'Random forest','XGBoost':'XGBoost'} %}
+{% macro pct(x) %}{{ "%.1f"|format(x*100) }}%{% endmacro %}
+<style>
+.ev{margin:32px 0;font-variant-numeric:tabular-nums}
+.ev p,.ev small{color:#566078;line-height:1.6}
+.ev p{margin:8px 0}
+.ev article{padding:22px;border:1px solid var(--line);background:white;border-radius:18px;min-width:0}
+.ev .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.ev .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 12px}
+.ev .tabs a{padding:9px 14px;border:1px solid #d5d6e7;border-radius:24px;background:white;color:#343650;text-decoration:none;font-weight:600}
+.ev .tabs [aria-current]{background:#5431cc;color:white}
+.ev .scroll{overflow:auto}
+.ev .compare{min-width:605px}
+.ev .active{background:#f0edff;color:#4924bd}
+.ev td,.ev th{padding:11px 7px}
+.ev .matrix td{text-align:center;background:#eef0f7;border:4px solid white;font-size:24px;font-weight:700}
+.ev .matrix th{text-align:center}
+.ev .matrix .hit{background:#d5f5eb;color:#075b50}
+.ev .bar{display:block;height:7px;background:#e9e5fa;border-radius:5px;overflow:hidden}
+.ev .bar i{display:block;height:100%;background:#6940df}
+.ev .year{display:grid;grid-template-columns:48px 1fr 62px;align-items:center;gap:10px;margin:12px 0}
+.ev svg{display:block;width:100%;max-width:365px;margin:auto}
+.ev .note{border-left:4px solid #6542dd;padding:9px 14px;background:#eeebff;margin:16px 0;color:#382b6c}
+@media(max-width:760px){.ev .pair{grid-template-columns:1fr}.ev article{padding:14px}.ev .tabs a{font-size:13px;padding:8px}}
+</style>
+<div class="ev">
+<small>MODEL REPORT &nbsp; / &nbsp; 2026 HOLDOUT</small>
+<h1>Model evaluation</h1>
+<p>Trained on {{ m.train.matches }} matches through 2025. Tested on {{ m.test.matches }} completed matches in 2026.</p>
+<p class="note">All three models scored close to chance on this small test set. Each had a worse Brier score than the constant 50% baseline (0.2500).</p>
+<article><h2>Training vs test</h2>
+<div class="scroll" tabindex="0"><table class="compare">
+<thead><tr><th>Model</th><th>Train</th><th>Test</th><th>Gap (pp)</th><th>ROC AUC</th><th>Brier ↓</th><th>Log loss ↓</th></tr></thead>
+<tbody>{% for key,r in data.items() %}
+<tr class="{{ 'active' if key==selected else '' }}"><th>{{ labels[key] }}</th><td>{{ pct(r.train.accuracy) }}</td><td>{{ pct(r.test.accuracy) }}</td><td>{{ "%+.1f"|format(100*(r.train.accuracy-r.test.accuracy)) }}</td><td>{{ "%.3f"|format(r.auc) }}</td><td>{{ "%.4f"|format(r.test.brier) }}</td><td>{{ "%.4f"|format(r.test.log_loss) }}</td></tr>
+{% endfor %}</tbody></table></div>
+<p>Gap measures training accuracy minus test accuracy in percentage points. A large gap can signal overfitting, though season changes and sampling variation also matter.</p></article>
+<div class="tabs">{% for key,label in labels.items() %}<a href="?model={{ key }}#detail" {% if key==selected %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</div>
+<h2 id="detail">{{ labels[selected] }} · Test diagnostics</h2>
+<div class="pair"><article><h2>Confusion matrix</h2>
+<p>Rows show actual results. Columns show predicted results for the first listed team at a 50% threshold.</p>
+<table class="matrix"><tr><th>Actual ↓</th><th>Win</th><th>Loss</th></tr>
+{% for row in m.matrix %}{% set i=loop.index0 %}<tr><th>{{ ['Win','Loss'][i] }}</th>{% for n in row %}<td class="{{ 'hit' if loop.index0==i else '' }}">{{ n }}</td>{% endfor %}</tr>{% endfor %}</table>
+<p>Precision <strong>{{ pct(m.precision) }}</strong> &nbsp; · &nbsp; Recall <strong>{{ pct(m.recall) }}</strong></p>
+<small>Green cells are correct classifications. Precision is the share of predicted wins that were wins. Recall is the share of actual wins identified.</small></article>
+<article><h2>ROC curve · AUC {{ "%.3f"|format(m.auc) }}</h2>
+<svg viewBox="0 0 320 225" role="img" aria-label="ROC curve against dashed chance diagonal">
+<path d="M42 10V184H304" fill="none" stroke="#a1a7b9"/>
+<path d="M42 184L304 10" stroke="#858da7" stroke-dasharray="5 4"/>
+<polyline points="{% for x,y in m.roc %}{{ 42+262*x }},{{ 184-174*y }} {% endfor %}" fill="none" stroke="#633be0" stroke-width="2.5"/>
+<g fill="#525971" font-size="11"><text x="28" y="15">1</text><text x="32" y="198">0</text><text x="299" y="198">1</text><text x="121" y="216">False positive rate</text><text transform="translate(15 143) rotate(-90)">True positive rate</text></g></svg>
+<small>The dashed diagonal represents random ranking (AUC 0.5).</small></article>
+<article><h2>Validation accuracy</h2><p>Each season was evaluated using earlier seasons for training. These years informed model selection.</p>
+{% for year,r in m.seasons.items() %}<div class="year"><span>{{ year }}</span><span class="bar"><i style="width:{{ pct(r.accuracy) }}"></i></span><strong>{{ pct(r.accuracy) }}</strong></div>{% endfor %}
+<small>Bars run from 0 to 100%. Exact probability ties receive half credit.</small></article>
+<article><h2>Permutation importance</h2><p>Change in test Brier score after shuffling each feature 40 times, averaged across repeats.</p>
+<table><tr><th>Feature</th><th>Δ Brier</th></tr>
+{% for feature,value in m.effects|dictsort(false,'value',true) %}<tr><td>{{ {'bat_rate':'Scoring rate','economy':'Bowling economy','wickets_taken':'Wickets taken','wickets_lost':'Wickets lost'}[feature] }}</td><td>{{ "%+.5f"|format(value) }}</td></tr>{% endfor %}</table>
+<p>Positive values mean shuffling increased error. Negative values mean error fell. Small effects can reflect noise or correlated features.</p></article></div>
+<p>Historical benchmark only. The five-match rule and models refitted through 2026 are outside this comparison.</p>
+</div>
+{% endblock %}

@@ -29,6 +29,7 @@
   <link rel="icon" href="{{ url_for('static',filename='ball.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='site.css') }}">
   <script defer src="{{ url_for('static',filename='fixture.js') }}"></script>
+<style>@media(max-width:1000px){.navrow nav{gap:12px}}@media(max-width:680px){.navrow nav{gap:3px}.navrow nav .icon{display:none}.navrow nav a{font-size:clamp(11px,3.2vw,13px)}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,6 +38,7 @@
   <nav aria-label="Main">
     <a href="/" {% if request.endpoint=='index' %}aria-current="page"{% endif %}>{{ icon('predict') }}Predictor</a>
     <a href="/season/2027" {% if request.endpoint=='dashboard' %}aria-current="page"{% endif %}>{{ icon('calendar') }}Season tracker</a>
+    <a href="/evaluation" {% if request.endpoint=='evaluation' %}aria-current="page"{% endif %}>{{ icon('chart') }}Evaluation</a>
     <a href="/season/2027#squads">{{ icon('users') }}Squads</a>
   </nav>
   <button type="button" class="help" data-help>{{ icon('help') }}How it works</button>

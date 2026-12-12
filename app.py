@@ -38,6 +38,14 @@ def create_app():
         model = current(tuple(map(tuple,state["updates"])))
         return model, state["snapshot"] or snapshot(model.cutoff), state
 
+    @app.get("/evaluation")
+    def evaluation():
+        data = json.loads((ROOT / "static/evaluation.json").read_text(encoding="utf8"))
+        selected = request.args.get("model", "Logistic")
+        if selected not in data:
+            selected = "Logistic"
+        return render_template("evaluation.html", data=data, selected=selected, m=data[selected])
+
     @app.get("/season/2027")
     def dashboard():
         _,_,state = live()

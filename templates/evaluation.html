@@ -46,12 +46,13 @@
 <h2>How well calibrated are the predictions?</h2>
 <p>Each row groups 2026 matches by the first listed team’s predicted chance of winning. Compare the average forecast with how often that team won.</p>
 <div class="scroll" tabindex="0"><table class="compare">
-<thead><tr><th>Win chance</th><th>Matches</th><th>Avg. forecast</th><th>Actual win rate</th></tr></thead>
+<thead><tr><th>Win chance</th><th>Wins / matches</th><th>Avg. forecast</th><th>Actual win rate</th><th>95% interval</th></tr></thead>
 <tbody>{% for row in m.calibration %}
-<tr><th scope="row">{{ row.band }}</th><td>{{ row.matches }}</td>
-<td>{{ pct(row.predicted) }}</td><td>{{ pct(row.observed) }}</td></tr>
+<tr><th scope="row">{{ row.band }}</th><td>{{ row.wins }} / {{ row.matches }}</td>
+<td>{{ pct(row.predicted) }}</td><td>{{ pct(row.observed) }}</td>
+<td>{{ pct(row.lower) }}–{{ pct(row.upper) }}</td></tr>
 {% endfor %}</tbody></table></div>
-<small>Only bands with forecasts appear. A single result can shift the win rate sharply in small groups.</small>
+<small>The 95% Wilson interval shows uncertainty in each group’s win rate. Small groups have wider intervals. The calculation treats matches as independent, so repeated teams can affect its reliability.</small>
 </article>
 {% endif %}
 <div class="pair"><article><h2>Confusion matrix</h2>

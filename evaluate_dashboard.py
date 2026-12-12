@@ -1,6 +1,7 @@
 """Run offline after regenerating model_results.json with compare."""
 import json
 import numpy as np
+from scipy.stats import binomtest
 from sklearn.metrics import confusion_matrix, roc_auc_score, roc_curve, precision_score, recall_score
 from src.ipl_predictor.compare import ROOT, SETS, NAMES, FAMILIES, train, predict, metrics, build, games
 
@@ -12,7 +13,11 @@ def calibration(actual, probabilities):
     for index, label in enumerate(("Below 40%", "40 to <50%", "50 to <60%", "60% or more")):
         mask = groups == index
         if mask.any():
-            bands.append(dict(band=label, matches=int(mask.sum()),
+            wins = int(actual[mask].sum())
+            matches = int(mask.sum())
+            interval = binomtest(wins, matches).proportion_ci(method="wilson")
+            bands.append(dict(band=label, matches=matches, wins=wins,
+                              lower=float(interval.low), upper=float(interval.high),
                               predicted=float(probabilities[mask].mean()),
                               observed=float(actual[mask].mean())))
     return bands

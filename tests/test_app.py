@@ -5,7 +5,10 @@ from src.ipl_predictor.predict import load
 
 class AppTests(unittest.TestCase):
     def test_toss_forecasts(self):
-        client = create_app().test_client()
+        # Exhaustive fixture matrix. Rate limits are covered in test_web_policy.
+        app = create_app()
+        app.config["SUBMISSIONS_PER_MINUTE"] = 1000
+        client = app.test_client()
         model = load()
         metrics = client.get("/metrics").json["post_toss"]
         self.assertAlmostEqual(metrics["seasons"]["2026"]["before"]["brier"], model.brier)
@@ -38,7 +41,10 @@ class AppTests(unittest.TestCase):
         self.assertIn(b"won the toss and chose to field",page.data)
 
     def test_all_fixtures_and_grounds(self):
-        client = create_app().test_client()
+        # Exhaustive fixture matrix. Rate limits are covered in test_web_policy.
+        app = create_app()
+        app.config["SUBMISSIONS_PER_MINUTE"] = 1000
+        client = app.test_client()
         teams = sorted(load().form)
         for i,a in enumerate(teams):
             for b in teams[i+1:]:

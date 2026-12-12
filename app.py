@@ -2,7 +2,7 @@ from datetime import date
 from functools import lru_cache
 import json
 from flask import Flask, render_template, request
-from src.ipl_predictor import season, api_docs, performance
+from src.ipl_predictor import season, api_docs, performance, web_policy
 from src.ipl_predictor.dataset import ROOT
 from src.ipl_predictor.predict import load
 from src.ipl_predictor.experiment import compare, snapshot
@@ -12,6 +12,7 @@ from src.ipl_predictor.toss import load as load_toss
 def create_app():
     app = Flask(__name__)
     performance.install(app)
+    web_policy.install(app)
     app.jinja_env.globals["clubs"] = {
         # Logo ID, scoreboard abbreviation, chart colour
         "Chennai Super Kings": ("1622", "CSK", "#ffcc35"),
@@ -90,20 +91,21 @@ def create_app():
 
     @app.post("/predict")
     def predict():
-        model,experiment,state = live()
-        payload = request.get_json(silent=True)
-        if not isinstance(payload, dict) or not all(isinstance(payload.get(k), str)
-                                                    for k in ("team_a", "team_b")):
-            return {"error": "Send a JSON object with team_a and team_b as team names."}, 400
-        a, b = payload["team_a"], payload["team_b"]
         try:
-            if a not in teams or b not in teams:
-                raise ValueError("Choose two teams from the 2027 season.")
+            payload = request.get_json(silent=True)
+        except RecursionError:
+            return {"error": "JSON nesting is too deep."}, 400
+        error = web_policy.validate(payload, teams)
+        if error:
+            return {"error": error, "available_teams": teams}, 400
+        a, b = payload["team_a"], payload["team_b"]
+        model,experiment,state = live()
+        try:
             p = model.predict(a, b)
             extra = compare(experiment, a, b, payload.get("home", "neutral"))
             post = toss_model.forecast(a, b, model.form, payload.get("toss", "unknown"))
-        except ValueError as exc:
-            return {"error": str(exc), "available_teams": teams}, 400
+        except ValueError:
+            return {"error": "Unable to compare those teams.", "available_teams": teams}, 400
         q = model.strength_prediction(a,b)
         return {"probabilities": {a: p, b: 1-p}, "last_20_estimate": {a:q,b:1-q},
                 "five_match_rule": model.rule.forecast(a, b),
@@ -125,6 +127,11 @@ def create_app():
 
     @app.route("/", methods=["GET", "POST"])
     def index():
+        if request.method == "POST":
+            form = request.form
+            error = web_policy.validate(form.to_dict(), teams, "a", "b")
+            if error or any(len(form.getlist(k)) != 1 for k in form):
+                return app.response_class(error or "Repeated form field.", status=400, mimetype="text/plain")
         model,experiment,state = live()
         a = request.form.get("a", "Mumbai Indians")
         b = request.form.get("b", "Chennai Super Kings")
@@ -137,9 +144,9 @@ def create_app():
             p = model.predict(a, b)
             extra = compare(experiment, a, b, home)
             post = toss_model.forecast(a, b, model.form, toss)
-        except ValueError as exc:
+        except ValueError:
             p = None
-            error = str(exc)
+            error = "Unable to compare those teams."
         return render_template("fixture.html", **dict(teams=teams, a=a, b=b, model=model,
                                                      p=p, error=error, extra=extra, home=home,
                                                      rule=model.rule.forecast(a,b) if p is not None else None,

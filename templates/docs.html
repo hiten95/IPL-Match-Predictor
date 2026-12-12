@@ -21,7 +21,7 @@ nav img{vertical-align:middle;margin-right:9px}
 <nav><a href="/"><img src="/static/ball.svg" width="32" height="32" alt="">IPL Match Lab</a><a href="/openapi.json">OpenAPI JSON ↗</a>{% include 'theme_choice.html' %}</nav>
 <main id="swagger-ui">Loading API reference…</main>
 <script src="/docs/assets/swagger-ui-bundle.js"></script>
-<script>
+<script nonce="{{ g.nonce }}">
 if (window.SwaggerUIBundle) {
   SwaggerUIBundle({url:'/openapi.json',dom_id:'#swagger-ui',deepLinking:true,
     validatorUrl:null,defaultModelsExpandDepth:-1,displayRequestDuration:true,

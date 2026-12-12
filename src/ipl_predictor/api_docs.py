@@ -32,6 +32,7 @@ def document(teams):
                   description="Home side for the experimental models."),
         toss=dict(type="string", enum=["unknown","a_bat","a_field","b_bat","b_field"],
                   default="unknown", description="Toss winner and decision.")), ("home","toss"))
+    request["additionalProperties"] = False
     request["example"] = dict(team_a="Mumbai Indians", team_b="Chennai Super Kings",
                               home="neutral", toss="unknown")
     schemas = {
@@ -51,9 +52,14 @@ def document(teams):
     }
     compare = operation("Compare two teams", "Comparison",
         "Choose distinct teams. The primary estimate uses recent form. The five-match rule is separate. "
-        "The post_toss field is null before the toss. This request does not save a season record.")
+        "The post_toss field is null before the toss. This request does not save a season record. The form and API share 120 submissions per minute per server process.")
     compare["requestBody"] = dict(required=True, content=content("Match"))
     compare["responses"]["400"] = dict(description="Invalid JSON, teams, home or toss.", content=content("Error"))
+    for code, message in [("413","Request body exceeds 8 KiB."), ("429","Shared submission limit reached."),
+                          ("500","Unexpected server error.")]:
+        compare["responses"][code] = dict(description=message, content=content("Error"))
+    compare["responses"]["429"]["headers"] = {"Retry-After": {
+        "description":"Seconds until a submission slot opens.", "schema":integer}}
     return dict(openapi="3.0.3", info=dict(title="IPL Match Lab API", version="1.0.0",
         description="Public cricket analytics. Requests run on this server. No API key required."),
         servers=[dict(url="/")], components=dict(schemas=schemas), paths={

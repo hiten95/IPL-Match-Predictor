@@ -2,7 +2,7 @@ from datetime import date
 from functools import lru_cache
 import json
 from flask import Flask, render_template, request
-from src.ipl_predictor import season, api_docs
+from src.ipl_predictor import season, api_docs, performance
 from src.ipl_predictor.dataset import ROOT
 from src.ipl_predictor.predict import load
 from src.ipl_predictor.experiment import compare, snapshot
@@ -11,6 +11,7 @@ from src.ipl_predictor.toss import load as load_toss
 
 def create_app():
     app = Flask(__name__)
+    performance.install(app)
     app.jinja_env.globals["clubs"] = {
         # Logo ID, scoreboard abbreviation, chart colour
         "Chennai Super Kings": ("1622", "CSK", "#ffcc35"),
@@ -34,15 +35,33 @@ def create_app():
     def current(updates):
         return load(updates)
 
+    def revision():
+        return performance.ledger_version(season.LEDGER)
+
+    @lru_cache(maxsize=2)
+    def published(key, reader):
+        return reader()
+
+    def state_now():
+        return published(revision(), season.published)
+
+    @lru_cache(maxsize=2)
+    def experiment_for(cutoff, stamp):
+        return snapshot(cutoff)
+
+    @lru_cache(maxsize=2)
+    def report(name):
+        return json.loads((ROOT / "static" / name).read_text(encoding="utf8"))
+
     def live():
-        state = season.published()
+        state = state_now()
         model = current(tuple(map(tuple,state["updates"])))
-        return model, state["snapshot"] or snapshot(model.cutoff), state
+        return model, state["snapshot"] or experiment_for(model.cutoff, performance.version(ROOT / "model_snapshot.json")), state
 
     @app.get("/monitoring")
     def monitoring():
-        reports = json.loads((ROOT / "static/monitoring.json").read_text(encoding="utf8"))
-        latest = (season.published().get("snapshot") or {}).get("monitoring")
+        reports = report("monitoring.json").copy()
+        latest = (state_now().get("snapshot") or {}).get("monitoring")
         if latest:
             reports["2027"] = latest
         year = request.args.get("year")
@@ -52,7 +71,7 @@ def create_app():
 
     @app.get("/evaluation")
     def evaluation():
-        data = json.loads((ROOT / "static/evaluation.json").read_text(encoding="utf8"))
+        data = report("evaluation.json")
         selected = request.args.get("model", "Logistic")
         if selected not in data:
             selected = "Logistic"
@@ -60,12 +79,13 @@ def create_app():
 
     @app.get("/season/2027")
     def dashboard():
-        _,_,state = live()
+        state = state_now()
         return render_template("season.html",state=state,training=training)
 
     @app.get("/api/season/2027")
+    @performance.public_json(app, revision)
     def season_data():
-        _,_,state = live()
+        state = state_now()
         return {**{k:v for k,v in state.items() if k!="snapshot"},"training":training}
 
     @app.post("/predict")
@@ -91,6 +111,7 @@ def create_app():
                 "pending_scorecards":state["pending_cards"]}
 
     @app.get("/metrics")
+    @performance.public_json(app, lambda: (revision(), performance.version(ROOT / "model_snapshot.json")))
     def metrics():
         model,experiment,state = live()
         return {"model": "last-five form", "test_season": 2026,

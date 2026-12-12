@@ -5,6 +5,19 @@ from sklearn.metrics import confusion_matrix, roc_auc_score, roc_curve, precisio
 from src.ipl_predictor.compare import ROOT, SETS, NAMES, FAMILIES, train, predict, metrics, build, games
 
 
+def calibration(actual, probabilities):
+    bands = []
+    # Put forecasts on a boundary in the higher band, including 100% in the last.
+    groups = np.digitize(probabilities, [0.4, 0.5, 0.6])
+    for index, label in enumerate(("Below 40%", "40 to <50%", "50 to <60%", "60% or more")):
+        mask = groups == index
+        if mask.any():
+            bands.append(dict(band=label, matches=int(mask.sum()),
+                              predicted=float(probabilities[mask].mean()),
+                              observed=float(actual[mask].mean())))
+    return bands
+
+
 def report(fits=None):
     saved = json.loads((ROOT / "model_results.json").read_text())
     years, x, y = map(np.asarray, zip(*build(list(games()))[0]))
@@ -37,7 +50,7 @@ def report(fits=None):
             matrix=confusion_matrix(y[b],p>.5,labels=[1,0]).tolist(),
             precision=float(precision_score(y[b],p>.5)),recall=float(recall_score(y[b],p>.5)),
             auc=float(roc_auc_score(y[b],p)),roc=list(zip(fpr.tolist(),tpr.tolist())),
-            effects=effects)
+            effects=effects, calibration=calibration(y[b], p))
     return out
 
 

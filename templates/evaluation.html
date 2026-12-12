@@ -41,6 +41,19 @@
 <p>Gap measures training accuracy minus test accuracy in percentage points. A large gap can signal overfitting, though season changes and sampling variation also matter.</p></article>
 <div class="tabs">{% for key,label in labels.items() %}<a href="?model={{ key }}#detail" {% if key==selected %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</div>
 <h2 id="detail">{{ labels[selected] }} · Test diagnostics</h2>
+{% if m.calibration %}
+<article>
+<h2>How well calibrated are the predictions?</h2>
+<p>Each row groups 2026 matches by the first listed team’s predicted chance of winning. Compare the average forecast with how often that team won.</p>
+<div class="scroll" tabindex="0"><table class="compare">
+<thead><tr><th>Win chance</th><th>Matches</th><th>Avg. forecast</th><th>Actual win rate</th></tr></thead>
+<tbody>{% for row in m.calibration %}
+<tr><th scope="row">{{ row.band }}</th><td>{{ row.matches }}</td>
+<td>{{ pct(row.predicted) }}</td><td>{{ pct(row.observed) }}</td></tr>
+{% endfor %}</tbody></table></div>
+<small>Only bands with forecasts appear. A single result can shift the win rate sharply in small groups.</small>
+</article>
+{% endif %}
 <div class="pair"><article><h2>Confusion matrix</h2>
 <p>Rows show actual results. Columns show predicted results for the first listed team at a 50% threshold.</p>
 <table class="matrix"><tr><th>Actual ↓</th><th>Win</th><th>Loss</th></tr>

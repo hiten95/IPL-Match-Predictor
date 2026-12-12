@@ -79,6 +79,9 @@ dialog{width:min(540px,94%);color:inherit}dialog::backdrop{background:#0a092b99}
 .grid{grid-template-columns:1fr;gap:0}.controls{gap:12px;padding:18px}.team-picker img{width:100px;height:90px}
 }
 @media(max-width:680px){
+  .stadium,.season header{
+    background-image:radial-gradient(ellipse at top,#343767 0%,#191936 60%,#100f28 100%);
+  }
 .wrap{width:94%}.top .brand{font-size:18px}.brand img{width:30px;height:30px}.help{padding:7px;font-size:12px}
 nav{gap:0;justify-content:space-around}nav a{font-size:13px;gap:5px}nav .icon{width:16px}
 main.wrap{padding-top:22px}.heading,footer{align-items:start;flex-direction:column}.heading{margin:0 5px 16px}.heading p{font-size:14px}

@@ -40,7 +40,7 @@
 <label>Toss result<span class="field">{{ icon('coin') }}<select name="toss" id="toss"><option value="unknown">Before the toss</option>
 {% for key,t in [('a',a),('b',b)] %}{% for action in ['bat','field'] %}<option value="{{ key }}_{{ action }}" data-side="{{ key }}" data-tail=" chose to {{ action }}" {% if toss==key~'_'~action %}selected{% endif %}>{{ clubs[t][1] }} chose to {{ action }}</option>{% endfor %}{% endfor %}
 </select>{{ icon('down') }}</span></label>
-<button class="primary">Update prediction {{ icon('arrow') }}</button>
+<button class="primary"><span aria-live="polite">Update prediction</span> {{ icon('arrow') }}</button>
 </div></form>
 {% if rule %}
 <div id="analysis">

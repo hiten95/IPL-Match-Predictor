@@ -34,11 +34,36 @@ if (typeof document !== 'undefined') {
   const guide = document.querySelector('#guide');
   document.querySelectorAll('[data-help]').forEach(button =>
     button.addEventListener('click', () => guide.showModal()));
+  document.querySelectorAll('.ev .compare, .monitor table').forEach(table => {
+    const headings = Array.from(table.tHead.rows[0].cells, cell => cell.textContent);
+    for (const row of table.tBodies[0].rows) {
+      Array.from(row.cells).forEach((cell, index) => {
+        if (index && cell.colSpan === 1) cell.dataset.label = headings[index];
+      });
+    }
+    table.classList.add('stackable');
+  });
   const form = document.querySelector('.fixture');
   if (form) {
-    form.addEventListener('change', () => syncFixture(document));
+    const submit = form.querySelector('.primary');
+    const caption = submit.querySelector('span');
+    let timeout;
+    function ready() {
+      clearTimeout(timeout);
+      submit.removeAttribute('aria-busy');
+      caption.textContent = 'Update prediction';
+      syncFixture(document);
+    }
+    form.addEventListener('change', ready);
+    form.addEventListener('submit', event => {
+      if (event.defaultPrevented || submit.disabled) return;
+      submit.disabled = true;
+      submit.setAttribute('aria-busy', 'true');
+      caption.textContent = 'Updating...';
+      timeout = setTimeout(ready, 15000);
+    });
     window.addEventListener('pageshow', event => {
-      if (event.persisted || document.querySelector('#forecast')) syncFixture(document);
+      if (event.persisted || document.querySelector('#forecast')) ready();
     });
   }
 }

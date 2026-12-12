@@ -91,3 +91,57 @@ main.wrap{padding-top:22px}.heading,footer{align-items:start;flex-direction:colu
 .card:not(.fixture),.season section,.season header{padding:17px}.card,.season section{margin-top:15px}
 h2{font-size:19px}table,.match{font-size:13px}.factors small{font-size:11px}.numbers{gap:9px}.numbers b{display:inline;margin-right:10px;font-size:20px}
 }
+
+/* Responsive navigation, forms and reports */
+.short-name{display:none}
+.primary[aria-busy]{opacity:1;background:#4525b2}
+.primary[aria-busy] svg{display:none}
+.primary[aria-busy]::after{content:"";width:16px;height:16px;border:2px solid #ffffff66;border-top-color:white;border-radius:50%;animation:wait-ring .85s linear infinite}
+@keyframes wait-ring{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.primary[aria-busy]::after{animation:none}}
+@media(max-width:1000px){.navrow nav{gap:12px}}
+@media(max-width:680px){
+  .navrow nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+  .navrow nav a{flex-direction:column;justify-content:center;height:60px;gap:3px;font-size:clamp(12px,3.4vw,14px)}
+  .navrow nav a[aria-current]{background:#f4f1ff;border-radius:10px 10px 0 0}
+  .navrow nav .icon{width:20px;height:20px}
+  .wide-name{display:none}.short-name{display:inline;text-decoration:none}
+  .help,.close,.method,summary,footer a,.ev .tabs a,.monitor .years a{min-height:44px}
+  summary{padding:10px 0}
+  footer{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+  footer span{grid-column:1/-1}footer a{display:flex;align-items:center}
+  .team-picker,.middle,.grid>*{min-width:0}
+  .team-picker label{width:100%;justify-content:center;background:#101338ce;border:1px solid #ffffff70;border-radius:10px;padding:6px;gap:4px}
+  .team-picker label span{min-width:0;overflow-wrap:anywhere}
+  .team-picker label .icon{width:15px}
+  .stadium{grid-template-columns:repeat(2,minmax(0,1fr));background-size:cover;gap:14px 8px}
+  .middle{width:min(94%,340px)}
+  .method{margin-top:0}.field select,.primary{height:50px}
+  .field:focus-within{outline:3px solid #9a86ff;outline-offset:2px}
+  .fixture select option{color:#18162a;background:white;font-size:16px}
+  .match{gap:6px}.match small{font-size:12px}
+  .card table{table-layout:fixed}.card table th:first-child{width:45%}
+  .card th,.card td{overflow-wrap:anywhere;padding-inline:2px}
+  .factors .dot{margin-right:3px;width:7px;height:7px}
+  .gain,.loss{padding:2px 4px}
+  .meter>div:first-child{gap:6px;text-align:center}
+  .season .scroll{max-width:100%}.season section{overflow-wrap:anywhere}
+  main .monitor,main .ev{margin:0}
+  main .ev .tabs a,main .monitor .years a{display:flex;justify-content:center;align-items:center}
+  main .monitor .years{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  main .monitor .years a{padding:5px}
+  main .monitor .stats{display:grid;grid-template-columns:repeat(2,1fr)}
+  main .monitor article:last-child{grid-column:1/-1}
+  main .ev .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  main .ev .tabs a:first-child{grid-column:1/-1}
+  main .ev .tabs a{padding:6px}
+  main .ev .pair{grid-template-columns:minmax(0,1fr)}
+  main .ev .scroll .stackable,main .monitor .scroll .stackable{display:block;min-width:0}
+  .stackable thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .stackable tbody{display:grid;gap:10px}
+  .stackable tbody tr{display:grid;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  main .stackable tbody tr th{font-size:15px;padding:4px 0 8px}
+  main .stackable tbody tr td{display:flex;align-items:center;gap:5px;border:0;padding:4px 0;font-weight:600;font-size:14px}
+  .stackable td::before{content:attr(data-label);margin-right:auto;color:#505671;font-weight:400}
+  .ev .matrix td{font-size:20px}
+}

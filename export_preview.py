@@ -36,9 +36,9 @@ def build():
     page = page.replace('Choose two IPL teams to compare their form and win chances.',
                         'Offline snapshot · Choose two teams and select Update prediction. Season data stays fixed until you export again.')
     css = (ROOT / 'static/site.css').read_text().replace('url(stadium.jpg)', f"url({asset('stadium.jpg')})")
-    page = page.replace('<link rel="stylesheet" href="/static/site.css">',
+    page = page.replace('<link rel="stylesheet" href="/static/site.css?v=20261216">',
                         '<style>' + css + '#tracker{padding-top:30px}</style>')
-    page = page.replace('<script defer src="/static/fixture.js"></script>', '')
+    page = page.replace('<script defer src="/static/fixture.js?v=20261216"></script>', '')
     data = {}
     # Ground changes only the model comparison. Toss adds a separate panel.
     for a, b in itertools.permutations(clubs, 2):

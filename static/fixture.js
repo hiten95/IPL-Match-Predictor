@@ -3,6 +3,7 @@ function syncFixture(doc) {
     const select = picker.querySelector('select'), img = picker.querySelector('img');
     img.src = select.selectedOptions[0].dataset.logo;
     img.alt = select.value + ' logo';
+    if (img.dataset) img.dataset.teamCode = select.selectedOptions[0].dataset.code;
     const label = picker.querySelector('label span');
     if (label) label.textContent = select.value;
     if (select.name) {

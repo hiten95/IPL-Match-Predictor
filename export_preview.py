@@ -23,6 +23,7 @@ def between(text, start, end):
 def build():
     app = create_app()
     app.testing = True
+    app.config["SUBMISSIONS_PER_MINUTE"] = 2000
     client = app.test_client()
     clubs = app.jinja_env.globals["clubs"]
     page = client.get("/").get_data(as_text=True)
@@ -56,6 +57,10 @@ def build():
             row['score'] = between(html, 'aria-label="Estimated win chances">', '<div id="fixture-notice"').rstrip().removesuffix('</div>')
             row['dots'] = re.findall(r'<div class="formdots"[^>]*>(.*?)</div>', html)
     logos = {f'/static/logos/{v[0]}.svg': asset(f'logos/{v[0]}.svg') for v in clubs.values()}
+    # Include both the initially visible portrait and all team selection options.
+    # Static hosts and standalone HTML cannot resolve Flask's /static/players URLs.
+    for path in (ROOT / 'static/players').glob('*.png'):
+        page = page.replace(f'/static/players/{path.name}', asset(f'players/{path.name}'))
     page = page.replace('/static/ball.svg', asset('ball.svg'))
     payload = json.dumps(dict(data=data, logos=logos, clubs=clubs)).replace('<', r'\u003c')
     js = (ROOT / 'static/fixture.js').read_text() + '\n' + (ROOT / 'static/offline.js').read_text()

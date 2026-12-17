@@ -6,7 +6,7 @@
 {% set labels={'Logistic':'Logistic regression','Forest':'Random forest','XGBoost':'XGBoost'} %}
 {% macro picker(key,t) %}
 <div class="team-picker">
-<img src="{{ logo(t) }}" alt="{{ t }} logo">
+<img src="{{ logo(t) }}" data-team-code="{{ clubs[t][1] }}" alt="{{ t }} logo">
 <label><span>{{ t }}</span>{{ icon('down') }}
 <select name="{{ key }}" aria-label="{{ 'First' if key=='a' else 'Second' }} team">
 {% for team in teams %}<option data-logo="{{ logo(team) }}" data-code="{{ clubs[team][1] }}" {% if t==team %}selected{% endif %}>{{ team }}</option>{% endfor %}

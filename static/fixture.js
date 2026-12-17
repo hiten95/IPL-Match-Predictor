@@ -3,6 +3,7 @@ function syncFixture(doc) {
     const select = picker.querySelector('select'), img = picker.querySelector('img');
     img.src = select.selectedOptions[0].dataset.logo;
     img.alt = select.value + ' logo';
+    if (img.dataset) img.dataset.teamCode = select.selectedOptions[0].dataset.code;
     const stars = picker.querySelector('.title-stars');
     if (stars) {
       const count = Number(select.selectedOptions[0].dataset.titles);
@@ -14,6 +15,7 @@ function syncFixture(doc) {
     if (portrait) {
       const {photo, player} = select.selectedOptions[0].dataset;
       portrait.src = photo;
+      portrait.alt = player;
       picker.querySelector('.player-name').textContent = player;
     }
     const label = picker.querySelector('label span');

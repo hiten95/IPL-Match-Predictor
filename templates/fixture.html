@@ -12,8 +12,8 @@
 <div class="team-picker">
 <div class="team-honours side-{{ key }}">
 <div class="team-art">
-<img src="{{ logo(t) }}" alt="{{ t }} logo">
-<img class="portrait" src="{{ url_for('static',filename='players/' ~ star[0] ~ '.png') }}" alt="">
+<img src="{{ logo(t) }}" data-team-code="{{ clubs[t][1] }}" alt="{{ t }} logo">
+<img class="portrait" src="{{ url_for('static',filename='players/' ~ star[0] ~ '.png') }}" alt="{{ star[1] }}">
 </div>
 <span class="title-stars" role="img" aria-label="{{ wins }} IPL titles through 2026" title="{{ wins }} IPL titles through 2026">{{ '★' * wins }}</span>
 </div>

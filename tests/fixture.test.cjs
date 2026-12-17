@@ -1,13 +1,16 @@
 const assert = require('node:assert/strict');
 const sync = require('../static/fixture.js');
-const select = value => ({value, selectedOptions:[{dataset:{logo:value+'.svg'}}]});
-const picks = [{select:select('A'),img:{}},{select:select('B'),img:{}}];
+const select = value => ({value, selectedOptions:[{dataset:{logo:value+'.svg',code:value,photo:value+'.png',player:value+' player'}}]});
+const picks = [{select:select('A'),img:{dataset:{}},'.portrait':{},'.player-name':{}},{select:select('B'),img:{dataset:{}},'.portrait':{},'.player-name':{}}];
 const els = {'#analysis':{},'#forecast':{dataset:{a:'A',b:'B'}}, '.primary':{}, '#fixture-notice':{}};
 const doc = { querySelector:k=>els[k], querySelectorAll:k=>k!==".team-picker"?[]:picks.map(p=>({querySelector:k=>p[k]})) };
 sync(doc);
 assert.equal(els['#forecast'].hidden,false);
 picks[1].select = select('C'); sync(doc);
 assert.equal(picks[1].img.src,'C.svg');
+assert.equal(picks[1].img.dataset.teamCode,'C');
+assert.equal(picks[1]['.portrait'].src,'C.png');
+assert.equal(picks[1]['.portrait'].alt,'C player');
 assert.equal(picks[0].img.alt,'A logo');
 assert.equal(els['#forecast'].hidden,true);
 assert.equal(els['#analysis'].hidden,true);

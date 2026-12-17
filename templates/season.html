@@ -24,7 +24,7 @@
 {% else %}<p>No forecasts have been locked yet. Trying combinations on the comparison page leaves this record unchanged.</p>{% endfor %}</section>
 <section id="squads"><h2>Squads</h2><p class="tag">{{ state.squads.status }} · {{ state.squads.as_of }}</p>
 <p><a href="{{ state.squads.source }}">Squad announcement</a>. An asterisk means the player has no linked performance history in this dataset.</p>
-<div class="clubs">{% for team,players in state.squads.teams.items() %}<details><summary><img width="36" height="36" alt="" src="{{ logo(team) }}"> {{ team }} ({{ players|length }})</summary>
+<div class="clubs">{% for team,players in state.squads.teams.items() %}<details><summary><img width="36" height="36" alt="" data-team-code="{{ clubs[team][1] }}" src="{{ logo(team) }}"> {{ team }} ({{ players|length }})</summary>
 <ul>{% for p in players %}<li>{{ p }}{% if p in state.get('missing',{}).get(team,[]) %} *{% endif %}</li>{% endfor %}</ul></details>{% endfor %}</div></section>
 <section><h2>Does recent data help?</h2><p>We tested six forecasts on 541 matches from 2019 through 2026. Each season used only earlier seasons for training. Equal weights gave lower Brier scores in five comparisons, so the 2027 models use equal weights.</p>
 <div class="scroll"><table><tr><th>Model</th><th>Equal weights</th><th>Recent seasons weighted more</th></tr>

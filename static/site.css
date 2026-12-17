@@ -46,6 +46,8 @@ p{margin:6px 0 16px}.heading p{margin-bottom:0;font-size:16px}
 .team-art{position:relative;width:192px;min-width:0}
 .team-art img.portrait{width:100%;height:clamp(106px,17vw,152px);object-position:center bottom}
 .team-art img:first-child{position:absolute;z-index:1;bottom:0;left:0;width:38%;height:auto;max-height:62%;filter:drop-shadow(0 2px 4px #091027)}
+/* RR's white crest needs a contrasting backing. */
+img[data-team-code="RR"]{background:#3b154d;border-radius:22%;padding:3px}
 .player-name{display:block;font-size:14px;font-weight:600;margin:4px 0 6px;color:white}
 .team-picker label{position:relative;display:inline-flex;align-items:center;gap:9px;font-size:clamp(19px,2vw,24px);font-weight:700;letter-spacing:-.5px;margin:6px 0 14px;line-height:1.2;padding:4px}
 .team-picker select{position:absolute;inset:0;width:100%;height:100%;opacity:0;color:#15172c;font-size:16px}
